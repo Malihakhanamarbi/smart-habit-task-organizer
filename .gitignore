@@ -1,0 +1,24 @@
+# Compiled class files
+*.class
+
+# SQLite database
+*.db
+*.sqlite
+
+# Document drafts and compiled PDFs (not necessary for source code repository)
+*.pdf
+*.docx
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# IDE and OS files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

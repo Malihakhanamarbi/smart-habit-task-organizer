@@ -1,0 +1,196 @@
+<mxfile host="app.diagrams.net" modified="2026-06-10T00:00:00.000Z" agent="Draw.io" version="24.0.0">
+  <diagram id="uml-1" name="UML Class Diagram">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ═══ INTERFACES ═══ -->
+
+        <!-- Completable Interface -->
+        <mxCell id="icomp" value="&lt;p style=&quot;margin:0;font-size:10px;color:#888;&quot;&gt;&amp;laquo;interface&amp;raquo;&lt;/p&gt;&lt;p style=&quot;margin:0;font-size:14px;font-weight:bold;&quot;&gt;Completable&lt;/p&gt;" style="verticalAlign=top;align=center;overflow=fill;html=1;fillColor=#F3E5F5;strokeColor=#8A52E8;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="340" y="20" width="220" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="icomp_m" value="+ markCompleted(db: DatabaseManager): void&#xa;+ getActivityType(): String" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#F3E5F5;strokeColor=#8A52E8;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="340" y="60" width="220" height="35" as="geometry"/>
+        </mxCell>
+
+        <!-- QuoteProvider Interface -->
+        <mxCell id="iqp" value="&lt;p style=&quot;margin:0;font-size:10px;color:#888;&quot;&gt;&amp;laquo;interface&amp;raquo;&lt;/p&gt;&lt;p style=&quot;margin:0;font-size:14px;font-weight:bold;&quot;&gt;QuoteProvider&lt;/p&gt;" style="verticalAlign=top;align=center;overflow=fill;html=1;fillColor=#F3E5F5;strokeColor=#8A52E8;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="20" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="iqp_m" value="+ getRandomQuote(): String" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#F3E5F5;strokeColor=#8A52E8;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="60" width="200" height="25" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══ ABSTRACT ACTIVITY ═══ -->
+        <mxCell id="act_h" value="&lt;p style=&quot;margin:0;font-size:10px;color:#888;&quot;&gt;&amp;laquo;abstract&amp;raquo;&lt;/p&gt;&lt;p style=&quot;margin:0;font-size:14px;font-weight:bold;&quot;&gt;Activity&lt;/p&gt;" style="verticalAlign=top;align=center;overflow=fill;html=1;fillColor=#E3F2FD;strokeColor=#567BFF;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="340" y="150" width="220" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="act_f" value="- id: int&#xa;- userId: int&#xa;- title: String&#xa;- category: Category&#xa;- createdDate: String&#xa;- completed: boolean" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#E3F2FD;strokeColor=#567BFF;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="340" y="190" width="220" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="act_m" value="+ markCompleted(db)* {abstract}&#xa;+ getActivityType()* {abstract}&#xa;+ getId() / setId()&#xa;+ getTitle() / setTitle()&#xa;+ isCompleted() / setCompleted()" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#E3F2FD;strokeColor=#567BFF;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="340" y="270" width="220" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Implements arrow: Activity -> Completable -->
+        <mxCell id="impl1" style="endArrow=block;endFill=0;dashed=1;strokeWidth=2;strokeColor=#8A52E8;" edge="1" source="act_h" target="icomp" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══ TASK ═══ -->
+        <mxCell id="task_h" value="&lt;p style=&quot;margin:0;font-size:14px;font-weight:bold;&quot;&gt;Task&lt;/p&gt;" style="verticalAlign=top;align=center;overflow=fill;html=1;fillColor=#E8F5E9;strokeColor=#00CE9E;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="120" y="430" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="task_f" value="- deadline: String&#xa;- priority: Priority" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#E8F5E9;strokeColor=#00CE9E;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="120" y="460" width="220" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="task_m" value="+ Task(all 8 params) {overloaded}&#xa;+ Task(6 params) {overloaded}&#xa;+ markCompleted(db) → 10 XP&#xa;+ getActivityType() → &quot;Task&quot;&#xa;+ getDeadline() / getPriority()" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#E8F5E9;strokeColor=#00CE9E;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="120" y="495" width="220" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Extends arrow: Task -> Activity -->
+        <mxCell id="ext1" style="endArrow=block;endFill=0;strokeWidth=2;strokeColor=#567BFF;" edge="1" source="task_h" target="act_m" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══ HABIT ═══ -->
+        <mxCell id="habit_h" value="&lt;p style=&quot;margin:0;font-size:14px;font-weight:bold;&quot;&gt;Habit&lt;/p&gt;" style="verticalAlign=top;align=center;overflow=fill;html=1;fillColor=#E8F5E9;strokeColor=#00CE9E;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="560" y="430" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="habit_f" value="- streak: int&#xa;- bestStreak: int&#xa;- lastCompletedDate: String" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#E8F5E9;strokeColor=#00CE9E;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="560" y="460" width="220" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="habit_m" value="+ Habit(all 8 params) {overloaded}&#xa;+ Habit(4 params) {overloaded}&#xa;+ markCompleted(db) → 5 XP + streak&#xa;+ isDoneToday(): boolean&#xa;+ getActivityType() → &quot;Habit&quot;" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#E8F5E9;strokeColor=#00CE9E;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="560" y="505" width="220" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Extends arrow: Habit -> Activity -->
+        <mxCell id="ext2" style="endArrow=block;endFill=0;strokeWidth=2;strokeColor=#567BFF;" edge="1" source="habit_h" target="act_m" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══ USER ═══ -->
+        <mxCell id="user_h" value="&lt;p style=&quot;margin:0;font-size:14px;font-weight:bold;&quot;&gt;User&lt;/p&gt;" style="verticalAlign=top;align=center;overflow=fill;html=1;fillColor=#FFF3E0;strokeColor=#FF9800;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="850" y="160" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="user_f" value="- id: int&#xa;- username: String&#xa;- password: String&#xa;- xp: int" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#FFF3E0;strokeColor=#FF9800;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="850" y="190" width="220" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="user_m" value="+ getLevel(): int {computed}&#xa;+ getRankTitle(): String {computed}&#xa;+ getXpForCurrentLevel(): int&#xa;+ getXpForNextLevel(): int&#xa;+ setXp(xp) {validated}" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#FFF3E0;strokeColor=#FF9800;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="850" y="250" width="220" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══ ACHIEVEMENT ═══ -->
+        <mxCell id="ach_h" value="&lt;p style=&quot;margin:0;font-size:14px;font-weight:bold;&quot;&gt;Achievement&lt;/p&gt;" style="verticalAlign=top;align=center;overflow=fill;html=1;fillColor=#FFF3E0;strokeColor=#FF9800;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="850" y="370" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ach_f" value="- name: String {final}&#xa;- description: String {final}&#xa;- icon: String {final}&#xa;- unlocked: boolean" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#FFF3E0;strokeColor=#FF9800;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="850" y="400" width="220" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="ach_m" value="+ unlock() {one-way setter}&#xa;+ isUnlocked(): boolean" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#FFF3E0;strokeColor=#FF9800;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="850" y="455" width="220" height="35" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══ MOTIVATIONAL QUOTES ═══ -->
+        <mxCell id="mq_h" value="&lt;p style=&quot;margin:0;font-size:14px;font-weight:bold;&quot;&gt;MotivationalQuotes&lt;/p&gt;" style="verticalAlign=top;align=center;overflow=fill;html=1;fillColor=#E8F5E9;strokeColor=#00CE9E;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="130" width="200" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="mq_f" value="- quotes: List&lt;String&gt;&#xa;- random: Random" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#E8F5E9;strokeColor=#00CE9E;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="160" width="200" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="mq_m" value="+ getRandomQuote(): String" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#E8F5E9;strokeColor=#00CE9E;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="195" width="200" height="22" as="geometry"/>
+        </mxCell>
+
+        <!-- Implements arrow: MotivationalQuotes -> QuoteProvider -->
+        <mxCell id="impl2" style="endArrow=block;endFill=0;dashed=1;strokeWidth=2;strokeColor=#8A52E8;" edge="1" source="mq_h" target="iqp" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══ GAMIFICATION ENGINE ═══ -->
+        <mxCell id="ge_h" value="&lt;p style=&quot;margin:0;font-size:14px;font-weight:bold;&quot;&gt;GamificationEngine&lt;/p&gt;" style="verticalAlign=top;align=center;overflow=fill;html=1;fillColor=#FCE4EC;strokeColor=#e94560;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="300" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ge_m" value="+ evaluateAchievements(user, tasks, habits) {static}&#xa;+ getProgressSummary(user, tasks, habits) {static}" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#FCE4EC;strokeColor=#e94560;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="330" width="220" height="35" as="geometry"/>
+        </mxCell>
+
+        <!-- Dependency: GamificationEngine -> User -->
+        <mxCell id="dep1" style="endArrow=open;endFill=0;dashed=1;strokeWidth=1;strokeColor=#999;" edge="1" source="ge_h" target="user_h" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- Dependency: GamificationEngine -> Achievement -->
+        <mxCell id="dep2" style="endArrow=open;endFill=0;dashed=1;strokeWidth=1;strokeColor=#999;" edge="1" source="ge_m" target="ach_h" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══ ENUMS ═══ -->
+
+        <!-- Priority Enum -->
+        <mxCell id="pri_h" value="&lt;p style=&quot;margin:0;font-size:10px;color:#888;&quot;&gt;&amp;laquo;enum&amp;raquo;&lt;/p&gt;&lt;p style=&quot;margin:0;font-size:14px;font-weight:bold;&quot;&gt;Priority&lt;/p&gt;" style="verticalAlign=top;align=center;overflow=fill;html=1;fillColor=#E0F7FA;strokeColor=#00BCD4;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="20" y="630" width="200" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="pri_f" value="LOW (green), MEDIUM (yellow)&#xa;HIGH (orange), URGENT (red)&#xa;- label: String, color: Color" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#E0F7FA;strokeColor=#00BCD4;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="20" y="670" width="200" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="pri_m" value="+ getLabel() / getColor()&#xa;+ fromString(text): Priority {static}" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#E0F7FA;strokeColor=#00BCD4;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="20" y="718" width="200" height="32" as="geometry"/>
+        </mxCell>
+
+        <!-- Category Enum -->
+        <mxCell id="cat_h" value="&lt;p style=&quot;margin:0;font-size:10px;color:#888;&quot;&gt;&amp;laquo;enum&amp;raquo;&lt;/p&gt;&lt;p style=&quot;margin:0;font-size:14px;font-weight:bold;&quot;&gt;Category&lt;/p&gt;" style="verticalAlign=top;align=center;overflow=fill;html=1;fillColor=#E0F7FA;strokeColor=#00BCD4;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="340" y="630" width="220" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cat_f" value="WORK, STUDY, HEALTH, PERSONAL, OTHER&#xa;- label: String, icon: String, color: Color" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#E0F7FA;strokeColor=#00BCD4;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="340" y="670" width="220" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="cat_m" value="+ getLabel() / getIcon() / getColor()&#xa;+ fromString(text): Category {static}" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#E0F7FA;strokeColor=#00BCD4;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="340" y="705" width="220" height="32" as="geometry"/>
+        </mxCell>
+
+        <!-- Dependency: Task -> Priority -->
+        <mxCell id="dep3" style="endArrow=open;endFill=0;dashed=1;strokeWidth=1;strokeColor=#999;" edge="1" source="task_f" target="pri_h" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- Dependency: Activity -> Category -->
+        <mxCell id="dep4" style="endArrow=open;endFill=0;dashed=1;strokeWidth=1;strokeColor=#999;" edge="1" source="act_f" target="cat_h" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══ DATABASE MANAGER ═══ -->
+        <mxCell id="dbm_h" value="&lt;p style=&quot;margin:0;font-size:14px;font-weight:bold;&quot;&gt;DatabaseManager&lt;/p&gt;" style="verticalAlign=top;align=center;overflow=fill;html=1;fillColor=#FCE4EC;strokeColor=#e94560;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="630" y="650" width="250" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="dbm_f" value="- DB_URL: String {static final}&#xa;- conn: Connection" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#FCE4EC;strokeColor=#e94560;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="630" y="680" width="250" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="dbm_m" value="+ registerUser() / loginUser() / refreshUser()&#xa;+ addTask() / getUserTasks() / updateTaskStatus()&#xa;+ deleteTask() / addHabit() / getUserHabits()&#xa;+ updateHabitStreak() / deleteHabit()&#xa;+ increaseUserXp(userId, points)" style="text;align=left;verticalAlign=top;spacingLeft=6;spacingTop=2;overflow=hidden;fillColor=#FCE4EC;strokeColor=#e94560;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="630" y="710" width="250" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══ INVALIDINPUTEXCEPTION ═══ -->
+        <mxCell id="iie" value="&lt;p style=&quot;margin:0;font-size:10px;color:#888;&quot;&gt;&amp;laquo;exception&amp;raquo;&lt;/p&gt;&lt;p style=&quot;margin:0;font-size:13px;font-weight:bold;&quot;&gt;InvalidInputException&lt;/p&gt;&lt;p style=&quot;margin:0;font-size:10px;color:#666;&quot;&gt;extends Exception&lt;/p&gt;" style="verticalAlign=middle;align=center;overflow=fill;html=1;fillColor=#FFEBEE;strokeColor=#FF4757;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="430" width="220" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- ═══ UI CLASSES (simplified) ═══ -->
+        <mxCell id="ui_box" value="&lt;p style=&quot;margin:0;font-size:10px;color:#888;&quot;&gt;ui package&lt;/p&gt;&lt;p style=&quot;margin:0;font-size:13px;font-weight:bold;&quot;&gt;LoginScreen | DashboardScreen&#xa;AppTheme | RoundedPanel&lt;/p&gt;" style="verticalAlign=middle;align=center;overflow=fill;html=1;fillColor=#EDE7F6;strokeColor=#8A52E8;strokeWidth=2;rounded=1;arcSize=8;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="540" width="260" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Dependency: UI -> DatabaseManager -->
+        <mxCell id="dep5" style="endArrow=open;endFill=0;dashed=1;strokeWidth=1;strokeColor=#999;" edge="1" source="ui_box" target="dbm_h" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend" value="&lt;b&gt;Legend:&lt;/b&gt;&#xa;━━ Solid Triangle = Inheritance (extends)&#xa;- - - Open Triangle = Implements (interface)&#xa;- - - Open Arrow = Dependency (uses)" style="text;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;overflow=hidden;fillColor=#F5F5F5;strokeColor=#CCCCCC;rounded=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="260" height="70" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,195 @@
+<mxfile host="app.diagrams.net" modified="2026-06-10T00:00:00.000Z" agent="Draw.io" version="24.0.0">
+  <diagram id="flowchart-1" name="Program Execution Flowchart">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- START -->
+        <mxCell id="start" value="Launch Application" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e94560;fontColor=#ffffff;strokeColor=#c0392b;fontStyle=1;fontSize=13;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="200" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- Initialize DB -->
+        <mxCell id="initdb" value="Initialize DatabaseManager&#xa;(Connect to SQLite, Create Tables)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#567BFF;fontColor=#ffffff;strokeColor=#3d5afe;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="370" y="95" width="260" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#333333;strokeWidth=2;" edge="1" source="start" target="initdb" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Show Login Screen -->
+        <mxCell id="login" value="Show Login Screen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#567BFF;fontColor=#ffffff;strokeColor=#3d5afe;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="400" y="175" width="200" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#333333;strokeWidth=2;" edge="1" source="initdb" target="login" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Decision: Login or Register -->
+        <mxCell id="dec1" value="Login or&#xa;Register?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#8A52E8;fontColor=#ffffff;strokeColor=#6c3fb5;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="425" y="250" width="150" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#333333;strokeWidth=2;" edge="1" source="login" target="dec1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Register Path -->
+        <mxCell id="reg1" value="Enter Username &amp; Password&#xa;(Validate: min 3 chars each)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#00CE9E;fontColor=#ffffff;strokeColor=#00a87d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="255" width="220" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="Register" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#333333;strokeWidth=2;fontSize=10;fontStyle=1;" edge="1" source="dec1" target="reg1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="reg2" value="Save to SQLite&#xa;(INSERT INTO users)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#00CE9E;fontColor=#ffffff;strokeColor=#00a87d;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="325" width="220" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#333333;strokeWidth=2;" edge="1" source="reg1" target="reg2" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Login Path -->
+        <mxCell id="auth" value="Authenticate&#xa;(Username + Password)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#567BFF;fontColor=#ffffff;strokeColor=#3d5afe;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="120" y="265" width="200" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="Login" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#333333;strokeWidth=2;fontSize=10;fontStyle=1;" edge="1" source="dec1" target="auth" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Decision: Valid credentials? -->
+        <mxCell id="dec2" value="Valid?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#8A52E8;fontColor=#ffffff;strokeColor=#6c3fb5;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="340" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#333333;strokeWidth=2;" edge="1" source="auth" target="dec2" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Error -->
+        <mxCell id="err" value="Show Error Message" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF4757;fontColor=#ffffff;strokeColor=#c0392b;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="355" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="No" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#e74c3c;strokeWidth=2;fontSize=10;fontStyle=1;fontColor=#e74c3c;" edge="1" source="dec2" target="err" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8b" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#e74c3c;strokeWidth=1;dashed=1;" edge="1" source="err" target="login" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="20" y="197"/>
+              <mxPoint x="400" y="197"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Load Dashboard -->
+        <mxCell id="dash" value="Load Dashboard&#xa;(Refresh User, Load Tasks/Habits,&#xa;Display Sidebar + Panels)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#567BFF;fontColor=#ffffff;strokeColor=#3d5afe;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="430" width="260" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="Yes" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#27ae60;strokeWidth=2;fontSize=10;fontStyle=1;fontColor=#27ae60;" edge="1" source="dec2" target="dash" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="460"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9b" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#27ae60;strokeWidth=1;dashed=1;" edge="1" source="reg2" target="dash" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="460"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Decision: User Action -->
+        <mxCell id="dec3" value="User Action?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#8A52E8;fontColor=#ffffff;strokeColor=#6c3fb5;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="425" y="530" width="150" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#333333;strokeWidth=2;" edge="1" source="dash" target="dec3" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Action: Add Task -->
+        <mxCell id="act1" value="Add Task&#xa;(Title, Deadline,&#xa;Priority, Category)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e94560;fontColor=#ffffff;strokeColor=#c0392b;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="530" width="150" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea1" value="+ Add Task" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#555;strokeWidth=1;fontSize=9;" edge="1" source="dec3" target="act1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Action: Add Habit -->
+        <mxCell id="act2" value="Add Habit&#xa;(Name, Category)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#567BFF;fontColor=#ffffff;strokeColor=#3d5afe;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="610" width="150" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea2" value="+ Add Habit" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#555;strokeWidth=1;fontSize=9;" edge="1" source="dec3" target="act2" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Action: Mark Done -->
+        <mxCell id="act3" value="Mark Done&#xa;Task → +10 XP&#xa;Habit → +5 XP + Streak" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#00CE9E;fontColor=#ffffff;strokeColor=#00a87d;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="780" y="520" width="170" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea3" value="Mark Done" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#555;strokeWidth=1;fontSize=9;" edge="1" source="dec3" target="act3" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Action: Delete -->
+        <mxCell id="act4" value="Delete Item&#xa;(Confirm → DELETE)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF4757;fontColor=#ffffff;strokeColor=#c0392b;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="780" y="595" width="170" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea4" value="Delete" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#555;strokeWidth=1;fontSize=9;" edge="1" source="dec3" target="act4" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Action: View Badges -->
+        <mxCell id="act5" value="View Badges&#xa;(8 Achievements)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8A52E8;fontColor=#ffffff;strokeColor=#6c3fb5;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="780" y="660" width="170" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea5" value="Badges" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#555;strokeWidth=1;fontSize=9;" edge="1" source="dec3" target="act5" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Action: Export -->
+        <mxCell id="act6" value="Export Report&#xa;(.txt file)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#567BFF;fontColor=#ffffff;strokeColor=#3d5afe;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="680" width="150" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea6" value="Export" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#555;strokeWidth=1;fontSize=9;" edge="1" source="dec3" target="act6" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Return arrows (dashed) back to Dashboard -->
+        <mxCell id="ret1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#aaa;strokeWidth=1;dashed=1;" edge="1" source="act1" target="dash" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="30" y="460"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ret3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#aaa;strokeWidth=1;dashed=1;" edge="1" source="act3" target="dash" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="970" y="460"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Logout Path -->
+        <mxCell id="logout" value="Logout" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#5A5E78;fontColor=#ffffff;strokeColor=#444;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="450" y="680" width="100" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea7" value="Logout" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#555;strokeWidth=1;fontSize=9;" edge="1" source="dec3" target="logout" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- End -->
+        <mxCell id="end" value="Return to Login Screen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e94560;fontColor=#ffffff;strokeColor=#c0392b;fontStyle=1;fontSize=11;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="415" y="745" width="170" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_end" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#333333;strokeWidth=2;" edge="1" source="logout" target="end" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_end2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#aaa;strokeWidth=1;dashed=1;" edge="1" source="end" target="login" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="970" y="765"/><mxPoint x="970" y="197"/></Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

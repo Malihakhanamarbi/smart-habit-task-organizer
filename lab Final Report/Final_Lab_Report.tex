@@ -1,0 +1,2857 @@
+% ============================================================
+%  SMART HABIT & TASK ORGANIZER — FINAL LAB REPORT
+%  Course: Object Oriented Programming (CSE-123)
+%  LaTeX Template — Compile with pdflatex or xelatex
+% ============================================================
+
+\documentclass[12pt, a4paper]{report}
+
+% ─── PACKAGES ──────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{pifont}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{tcolorbox}
+\tcbuselibrary{listingsutf8, skins, breakable}
+
+% ─── VS CODE DARK+ THEME COLORS ──────────────────────────
+\definecolor{ustcblue}{RGB}{0, 51, 102}
+\definecolor{accentred}{RGB}{233, 69, 96}
+\definecolor{accentteal}{RGB}{0, 206, 158}
+\definecolor{accentblue}{RGB}{86, 123, 255}
+\definecolor{accentpurple}{RGB}{138, 82, 232}
+\definecolor{sectionblue}{RGB}{20, 66, 114}
+\definecolor{lightgray}{RGB}{240, 240, 240}
+\definecolor{tableheader}{RGB}{40, 60, 100}
+% --- VS Code Dark+ palette ---
+\definecolor{vscbg}{RGB}{30, 30, 30}           % Editor background
+\definecolor{vscfg}{RGB}{212, 212, 212}         % Default text
+\definecolor{vsckeyword}{RGB}{86, 156, 214}     % Keywords (blue)
+\definecolor{vsccontrol}{RGB}{197, 134, 192}    % Control keywords (magenta/purple)
+\definecolor{vscstring}{RGB}{206, 145, 120}     % Strings (orange)
+\definecolor{vsccomment}{RGB}{106, 153, 85}     % Comments (green)
+\definecolor{vsctype}{RGB}{78, 201, 176}        % Types/classes (teal)
+\definecolor{vscfunc}{RGB}{220, 220, 170}       % Function names (yellow)
+\definecolor{vscnumber}{RGB}{181, 206, 168}     % Numbers (light green)
+\definecolor{vscannotation}{RGB}{215, 186, 125} % Annotations (gold)
+\definecolor{vscvar}{RGB}{156, 220, 254}        % Variables (light blue)
+\definecolor{vscborder}{RGB}{60, 60, 60}        % Frame border
+
+% ─── VS CODE DARK+ JAVA LISTING STYLE ────────────────────
+\lstdefinestyle{darkjava}{
+    language=Java,
+    backgroundcolor=\color{vscbg},
+    basicstyle=\ttfamily\small\color{vscfg},
+    keywordstyle=\color{vsckeyword},
+    stringstyle=\color{vscstring},
+    commentstyle=\itshape\color{vsccomment},
+    identifierstyle=\color{vscfg},
+    emphstyle=\color{vsctype},
+    emph={String, int, boolean, void, List, ArrayList, User, Task, Habit,
+          Activity, Achievement, Priority, Category, DatabaseManager,
+          GamificationEngine, MotivationalQuotes, Completable, QuoteProvider,
+          InvalidInputException, AppTheme, RoundedPanel, LoginScreen,
+          DashboardScreen, JFrame, JPanel, JButton, JLabel, JTextField,
+          JList, JScrollPane, JComboBox, JDialog, JProgressBar, JOptionPane,
+          Connection, PreparedStatement, ResultSet, SQLException, Graphics2D,
+          GradientPaint, Color, Font, BorderLayout, BoxLayout, GridLayout,
+          FlowLayout, DefaultListCellRenderer, Timer, SwingUtilities,
+          UIManager, BufferedWriter, FileWriter, IOException, LocalDate,
+          LocalTime, Random, Statement, Graphics, RenderingHints,
+          BasicStroke, Dimension, Cursor, Component, JPasswordField,
+          JSeparator, Exception},
+    emph={[2]@Override, @FunctionalInterface, extends, implements, abstract,
+          static, final, private, public, protected, return, new, this, super,
+          try, catch, throw, throws, if, else, for, while, switch, case,
+          break, import, package, class, interface, enum},
+    emphstyle={[2]\color{vsccontrol}},
+    numbers=none,
+    frame=none,
+    breaklines=true,
+    breakatwhitespace=false,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b,
+    aboveskip=10pt,
+    belowskip=8pt,
+    xleftmargin=10pt,
+    framexleftmargin=10pt,
+    escapeinside={(*@}{@*)},
+    literate={->}{{\textcolor{vscfg}{->}}}2
+             {=>}{{\textcolor{vscfg}{=>}}}2
+}
+
+% ─── VS CODE DARK+ SQL LISTING STYLE ─────────────────────
+\lstdefinestyle{lightsql}{
+    language=SQL,
+    backgroundcolor=\color{vscbg},
+    basicstyle=\ttfamily\small\color{vscfg},
+    keywordstyle=\bfseries\color{vsckeyword},
+    stringstyle=\color{vscstring},
+    commentstyle=\itshape\color{vsccomment},
+    numbers=none,
+    frame=none,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b,
+    xleftmargin=10pt,
+    framexleftmargin=10pt,
+}
+
+\lstset{style=darkjava}
+
+% ─── HYPERLINK STYLE ──────────────────────────────────────
+\hypersetup{
+    colorlinks=true,
+    linkcolor=sectionblue,
+    filecolor=accentred,
+    urlcolor=accentblue,
+    citecolor=accentpurple,
+    pdftitle={Smart Habit \& Task Organizer -- Final Lab Report},
+    pdfauthor={Maliha Khanam Arbi},
+}
+
+% ─── HEADER & FOOTER ──────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Smart Habit \& Task Organizer}}
+\fancyhead[R]{\small\textit{CSE-123 | OOP Lab Report}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+
+% ─── CHAPTER TITLE FORMATTING ─────────────────────────────
+\titleformat{\chapter}[display]
+    {\normalfont\huge\bfseries\color{sectionblue}}
+    {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{30pt}
+
+% ─── SECTION FORMATTING ──────────────────────────────────
+\titleformat{\section}
+    {\normalfont\Large\bfseries\color{sectionblue}}
+    {\thesection}{1em}{}
+\titleformat{\subsection}
+    {\normalfont\large\bfseries\color{sectionblue!80!black}}
+    {\thesubsection}{1em}{}
+
+% ─── TABLE OF CONTENTS FORMATTING ────────────────────────
+\renewcommand{\cftchapfont}{\bfseries\color{sectionblue}}
+\renewcommand{\cftsecfont}{\color{black}}
+\renewcommand{\cftchappagefont}{\bfseries\color{sectionblue}}
+
+% ─── CUSTOM TCOLORBOX STYLES ─────────────────────────────
+\newtcolorbox{notebox}[1][]{
+    colback=accentblue!5,
+    colframe=accentblue!70,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title={#1},
+    rounded corners,
+    boxrule=0.5pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+\newtcolorbox{importantbox}[1][]{
+    colback=accentred!5,
+    colframe=accentred!70,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title={#1},
+    rounded corners,
+    boxrule=0.5pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+\newtcolorbox{successbox}[1][]{
+    colback=accentteal!5,
+    colframe=accentteal!70,
+    coltitle=white,
+    fonttitle=\bfseries,
+    title={#1},
+    rounded corners,
+    boxrule=0.5pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    breakable
+}
+
+% ─── LINE SPACING ────────────────────────────────────────
+\setstretch{1.3}
+
+% ─── DOCUMENT BEGINS ─────────────────────────────────────
+\begin{document}
+
+% ═══════════════════════════════════════════════════════════
+%  COVER PAGE
+% ═══════════════════════════════════════════════════════════
+\begin{titlepage}
+    \begin{center}
+        \vspace*{0.5cm}
+
+        % University Logo (replace with actual logo file)
+        % \includegraphics[width=3.5cm]{ustc_logo.png}
+
+        % Placeholder circle for logo
+        \begin{tikzpicture}
+            \draw[line width=2pt, ustcblue] (0,0) circle (1.5cm);
+            \node[text=ustcblue, font=\bfseries\large] at (0,0) {USTC};
+        \end{tikzpicture}
+
+        \vspace{0.6cm}
+        {\LARGE\bfseries\color{ustcblue} University of Science and Technology Chittagong}\\[4pt]
+        {\large Faculty of Science, Engineering and Technology}\\[2pt]
+        {\large Department of Computer Science and Engineering}\\[1pt]
+
+        \vspace{0.8cm}
+
+        \rule{\textwidth}{1.5pt}\\[0.4cm]
+        {\Huge\bfseries\color{accentred} Final Lab Report}\\[0.3cm]
+        {\LARGE\bfseries\color{sectionblue} Smart Habit \& Task Organizer}\\[0.2cm]
+        {\large A Gamified Productivity Application}\\[0.1cm]
+        \rule{\textwidth}{1.5pt}
+
+        \vspace{1.0cm}
+
+        % ─── Course Info Table ─────────────────────────────
+        \begin{tabular}{ll}
+            \textbf{Course Title:} & Object Oriented Programming \\
+            \textbf{Course Code:}  & CSE-123 \\
+        \end{tabular}
+
+        \vspace{1.0cm}
+
+        % ─── Student & Teacher Info ────────────────────────
+        \begin{minipage}[t]{0.45\textwidth}
+            \begin{flushleft}
+                {\large\bfseries Submitted To:}\\[6pt]
+                \textbf{Debabrata Mallick}\\
+                Lecturer\\
+                Dept. of CSE, FSET\\
+                USTC, Chittagong
+            \end{flushleft}
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.45\textwidth}
+            \begin{flushright}
+                {\large\bfseries Submitted By:}\\[6pt]
+                \textbf{Maliha Khanam Arbi}\\
+                ID: 0022520005101037\\
+                Batch: 45\textsuperscript{th}, Section: A\\
+                Dept. of CSE, FSET\\
+                USTC, Chittagong
+            \end{flushright}
+        \end{minipage}
+
+        \vspace{0.8cm}
+        
+        {\large \textbf{GUI Version GitHub Link:}} \\
+        \href{https://github.com/Malihakhanamarbi/smart-habit-task-organizer}{\texttt{https://github.com/Malihakhanamarbi/smart-habit-task-organizer}}
+
+        \vspace{1.0cm}
+        % ─── Grading Rubric ───────────────────────────────
+        \begin{notebox}[Teacher Evaluation Rubric]
+            \centering
+            \begin{tabular}{|l|c|c|}
+                \hline
+                \rowcolor{tableheader!15}
+                \textbf{Criteria} & \textbf{Max Marks} & \textbf{Obtained} \\
+                \hline
+                Understanding \& Analysis & 10 & \\
+                \hline
+                Implementation Quality & 15 & \\
+                \hline
+                Accuracy \& Correctness & 10 & \\
+                \hline
+                Task Efficiency & 5 & \\
+                \hline
+                \rowcolor{lightgray}
+                \textbf{Total} & \textbf{40} & \\
+                \hline
+            \end{tabular}
+        \end{notebox}
+
+        \vfill
+        {\large\textbf{Date of Submission:} \today}
+
+    \end{center}
+\end{titlepage}
+
+% ═══════════════════════════════════════════════════════════
+%  TABLE OF CONTENTS & LIST OF FIGURES
+% ═══════════════════════════════════════════════════════════
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
+
+% ═══════════════════════════════════════════════════════════
+%  ABSTRACT
+% ═══════════════════════════════════════════════════════════
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+The \textbf{Smart Habit \& Task Organizer} is a feature-rich desktop productivity application developed in \textbf{Java SE} using \textbf{Java Swing} for the graphical user interface and \textbf{SQLite} (via JDBC) for persistent data storage. The application empowers users to manage their daily tasks with priority levels and deadline tracking, build positive habits with streak counting, and stay motivated through a built-in \textbf{gamification engine} that awards experience points (XP), calculates levels (1--10), assigns rank titles (Beginner to Grandmaster), and evaluates eight unlockable achievement badges.
+
+The project is architecturally organized into a clean four-layer package structure---\texttt{model}, \texttt{service}, \texttt{database}, and \texttt{ui}---demonstrating a strong \textbf{Separation of Concerns} design philosophy. The implementation comprehensively applies all core Object-Oriented Programming (OOP) principles: \textbf{Abstraction} (abstract class \texttt{Activity}), \textbf{Inheritance} (\texttt{Task} and \texttt{Habit} extending \texttt{Activity}), \textbf{Encapsulation} (private fields with controlled getters/setters and computed properties), \textbf{Polymorphism} (method overriding of \texttt{markCompleted()} and method overloading via multiple constructors), \textbf{Interfaces} (\texttt{Completable} and \texttt{QuoteProvider}), \textbf{Enums with behavior} (\texttt{Priority} and \texttt{Category} carrying labels, colors, and factory methods), \textbf{Custom Exception Handling} (\texttt{InvalidInputException}), and the \textbf{Java Collections Framework} (\texttt{ArrayList}, \texttt{List}).
+
+The application features a modern dark-themed UI with gradient headers, color-coded task priorities, rounded panels, hover effects, an XP progress bar, motivational quotes, smart overdue/today alerts, and a one-click progress report export. This report documents the complete software development lifecycle from requirements analysis through design, implementation, testing, and future enhancements.
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} Java, OOP, Swing, SQLite, JDBC, Gamification, Habit Tracker, Task Manager, MVC Architecture, Design Patterns
+
+\newpage
+\pagenumbering{arabic}
+
+% ═══════════════════════════════════════════════════════════
+%  CHAPTER 1: INTRODUCTION
+% ═══════════════════════════════════════════════════════════
+\chapter{Introduction}
+
+\section{Project Background and Motivation}
+
+In the fast-paced modern world, maintaining consistent productivity and building positive daily habits is a challenge faced by students, professionals, and individuals alike. While numerous mobile and web applications exist for task management, few combine \textbf{task management}, \textbf{habit tracking}, and \textbf{gamification} into a single cohesive desktop solution built with strong object-oriented design principles.
+
+The \textbf{Smart Habit \& Task Organizer} was conceived as a semester final project for the Object-Oriented Programming (OOP) Laboratory course (CSE-123) at the University of Science and Technology Chittagong (USTC). The primary motivation was twofold:
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Practical application of OOP:} To demonstrate mastery of all core OOP concepts---abstraction, inheritance, encapsulation, polymorphism, interfaces, enums, exception handling, and collections---in a real-world, non-trivial software project.
+    \item \textbf{Solving a real problem:} To create a productivity tool that not only organizes tasks and habits but also motivates continued use through a gamification system with XP, levels, ranks, and achievement badges.
+\end{enumerate}
+
+\section{Problem Statement}
+
+Existing task management tools often lack motivational elements, while habit-tracking apps rarely integrate with task deadlines and priorities. There is no widely available \textbf{lightweight, offline-capable Java desktop application} that:
+
+\begin{itemize}[label=\ding{113}]
+    \item Manages tasks with \textbf{four priority levels} (Low, Medium, High, Urgent) and \textbf{five categories} (Work, Study, Health, Personal, Other)
+    \item Tracks daily habits with \textbf{streak counting} and \textbf{best-streak records}
+    \item Provides an \textbf{XP-based leveling system} (Level 1--10) with rank titles
+    \item Awards \textbf{achievement badges} for milestone completions
+    \item Displays \textbf{smart visual alerts} for overdue and due-today tasks
+    \item Exports a comprehensive \textbf{progress report} as a text file
+    \item Stores all data persistently in a local \textbf{SQLite database}
+    \item Features a modern, polished \textbf{dark-themed GUI}
+\end{itemize}
+
+This project fills that gap by providing all the above features in a single, well-structured Java application.
+
+\section{Project Objectives}
+
+The primary objectives of this project are:
+
+\begin{enumerate}[label=\textbf{O\arabic*.}]
+    \item Design and implement a complete Java application demonstrating \textbf{all major OOP principles}
+    \item Build a \textbf{multi-layer software architecture} (Model--Service--Database--UI) following Separation of Concerns
+    \item Implement a full \textbf{user authentication system} with registration, login, and input validation
+    \item Develop \textbf{task management} with CRUD operations, deadline tracking, priority assignment, and category organization
+    \item Develop \textbf{habit tracking} with daily completion, streak counting, and best-streak records
+    \item Create a \textbf{gamification engine} with XP rewards, computed levels, rank titles, and eight achievement badges
+    \item Build a \textbf{modern dark-themed GUI} using Java Swing with custom-painted components, gradient effects, and smooth user interactions
+    \item Use \textbf{SQLite via JDBC} for persistent, relational data storage with parameterized queries
+    \item Provide a \textbf{progress report export} feature for external review
+\end{enumerate}
+
+\section{Tools and Technologies Used}
+
+\begin{table}[H]
+    \centering
+    \caption{Technologies and Tools Used in the Project}
+    \label{tab:tools}
+    \begin{tabular}{|l|l|p{7cm}|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{Technology} & \textbf{Version} & \textbf{Purpose} \\
+        \hline
+        Java SE (JDK) & 8+ & Core programming language \\
+        \hline
+        Java Swing & Built-in & GUI framework for desktop interface \\
+        \hline
+        SQLite & 3.x & Lightweight embedded relational database \\
+        \hline
+        JDBC (sqlite-jdbc.jar) & 3.36+ & Database connectivity driver \\
+        \hline
+        VS Code / IntelliJ IDEA & Latest & Integrated Development Environment \\
+        \hline
+        Draw.io (diagrams.net) & Online & UML and flowchart diagram creation \\
+        \hline
+        \LaTeX{} & TeX Live & Report documentation and typesetting \\
+        \hline
+        Windows 10/11 & 64-bit & Development and testing platform \\
+        \hline
+    \end{tabular}
+\end{table}
+
+
+% ═══════════════════════════════════════════════════════════
+%  CHAPTER 2: REQUIREMENTS AND ANALYSIS
+% ═══════════════════════════════════════════════════════════
+\chapter{Requirements and Analysis}
+
+\section{Functional Requirements}
+
+The system must fulfill the following functional requirements:
+
+\begin{table}[H]
+    \centering
+    \caption{Functional Requirements}
+    \label{tab:funcreq}
+    \begin{tabular}{|c|p{4cm}|p{8cm}|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{FR\#} & \textbf{Requirement} & \textbf{Description} \\
+        \hline
+        FR-01 & User Registration & Users can create accounts with unique username and password (minimum 3 characters each) \\
+        \hline
+        FR-02 & User Login & Users authenticate with stored credentials to access their personal dashboard \\
+        \hline
+        FR-03 & Add Task & Users can create tasks with title, deadline date, priority level, and category \\
+        \hline
+        FR-04 & Complete Task & Marking a task as done awards 10 XP and updates the database \\
+        \hline
+        FR-05 & Delete Task & Users can remove tasks with a confirmation dialog \\
+        \hline
+        FR-06 & Add Habit & Users can create recurring habits with title and category \\
+        \hline
+        FR-07 & Complete Habit (Daily) & Completing a habit increments the streak (once per day), awards 5 XP, and updates best streak \\
+        \hline
+        FR-08 & Delete Habit & Users can remove habits with confirmation \\
+        \hline
+        FR-09 & View Dashboard & Display pending tasks, tracked habits, XP bar, level, rank, and stats in a sidebar \\
+        \hline
+        FR-10 & View Badges & Display all 8 achievement badges with locked/unlocked status \\
+        \hline
+        FR-11 & Export Report & Generate a \texttt{.txt} progress report with all tasks, habits, badges, and user stats \\
+        \hline
+        FR-12 & Logout & Return to the login screen safely \\
+        \hline
+        FR-13 & Smart Alerts & Visually highlight overdue tasks (red) and tasks due today (yellow) \\
+        \hline
+        FR-14 & Motivational Quotes & Display a random inspirational quote on each dashboard load \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Non-Functional Requirements}
+
+\begin{table}[H]
+    \centering
+    \caption{Non-Functional Requirements}
+    \label{tab:nonfuncreq}
+    \begin{tabular}{|l|p{10cm}|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{Category} & \textbf{Requirement} \\
+        \hline
+        \textbf{Performance} & The application must load the dashboard and render all tasks/habits within 2 seconds on a standard machine \\
+        \hline
+        \textbf{Usability} & The dark-themed GUI must be intuitive with clear labels, color-coded priorities, and hover effects \\
+        \hline
+        \textbf{Reliability} & All database operations use try-catch error handling; the app must not crash on invalid input \\
+        \hline
+        \textbf{Security} & Passwords are stored in the database; input validation prevents SQL injection via \texttt{PreparedStatement} \\
+        \hline
+        \textbf{Maintainability} & Code is organized into 4 packages with clear separation of concerns; all classes are documented \\
+        \hline
+        \textbf{Data Persistence} & All user, task, and habit data is stored in a local SQLite database file (\texttt{organizer.db}) \\
+        \hline
+        \textbf{Portability} & The application runs on any platform with Java 8+ installed (cross-platform via JVM) \\
+        \hline
+        \textbf{Scalability} & The modular architecture supports easy addition of new features (e.g., new activity types, more badges) \\
+        \hline
+    \end{tabular}
+\end{table}
+\newpage
+\section{Comparison with Existing Applications}
+
+To justify the need for this project, Table~\ref{tab:comparison} compares the Smart Habit \& Task Organizer with three popular productivity tools across key feature dimensions.
+
+\begin{table}[H]
+    \centering
+    \caption{Feature Comparison with Existing Productivity Tools}
+    \label{tab:comparison}
+    \begin{tabular}{|p{3.2cm}|c|c|c|c|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{Feature} & \textbf{Our App} & \textbf{Todoist} & \textbf{Habitica} & \textbf{Google Tasks} \\
+        \hline
+        Task Management with Priorities & \textcolor{accentteal}{\ding{51}} & \textcolor{accentteal}{\ding{51}} & \textcolor{accentred}{\ding{55}} & \textcolor{accentteal}{\ding{51}} \\
+        \hline
+        Habit Tracking with Streaks & \textcolor{accentteal}{\ding{51}} & \textcolor{accentred}{\ding{55}} & \textcolor{accentteal}{\ding{51}} & \textcolor{accentred}{\ding{55}} \\
+        \hline
+        XP \& Leveling System & \textcolor{accentteal}{\ding{51}} & \textcolor{accentred}{\ding{55}} & \textcolor{accentteal}{\ding{51}} & \textcolor{accentred}{\ding{55}} \\
+        \hline
+        Achievement Badges & \textcolor{accentteal}{\ding{51}} & \textcolor{accentred}{\ding{55}} & \textcolor{accentteal}{\ding{51}} & \textcolor{accentred}{\ding{55}} \\
+        \hline
+        Offline Desktop App & \textcolor{accentteal}{\ding{51}} & \textcolor{accentred}{\ding{55}} & \textcolor{accentred}{\ding{55}} & \textcolor{accentred}{\ding{55}} \\
+        \hline
+        Overdue/Today Alerts & \textcolor{accentteal}{\ding{51}} & \textcolor{accentteal}{\ding{51}} & \textcolor{accentred}{\ding{55}} & \textcolor{accentteal}{\ding{51}} \\
+        \hline
+        Progress Report Export & \textcolor{accentteal}{\ding{51}} & \textcolor{accentred}{\ding{55}} & \textcolor{accentred}{\ding{55}} & \textcolor{accentred}{\ding{55}} \\
+        \hline
+        Free \& Open Source & \textcolor{accentteal}{\ding{51}} & \textcolor{accentred}{\ding{55}} & \textcolor{accentteal}{\ding{51}} & \textcolor{accentteal}{\ding{51}} \\
+        \hline
+        Built with Pure OOP & \textcolor{accentteal}{\ding{51}} & N/A & N/A & N/A \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{successbox}[Key Differentiator]
+The Smart Habit \& Task Organizer is the only solution that combines \textbf{task management}, \textbf{habit tracking}, and \textbf{gamification} in a single \textbf{offline-capable Java desktop application} with a clean OOP architecture. While Habitica offers gamification for web/mobile users, our application provides a lightweight, installable alternative that requires no internet connection and no account creation on external servers.
+\end{successbox}
+
+\section{Use Case Analysis}
+
+The system supports two primary actors: \textbf{Guest} (unauthenticated user) and \textbf{Authenticated User} (logged-in user). Table~\ref{tab:usecases} summarizes the use cases and their corresponding actors.
+
+\begin{table}[H]
+    \centering
+    \caption{Use Case Summary}
+    \label{tab:usecases}
+    \begin{tabular}{|c|l|c|p{6cm}|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{UC\#} & \textbf{Use Case} & \textbf{Actor} & \textbf{Description} \\
+        \hline
+        UC-01 & Register Account & Guest & Create a new user account with unique credentials \\
+        \hline
+        UC-02 & Login & Guest & Authenticate with existing credentials \\
+        \hline
+        UC-03 & Manage Tasks & User & Add, view, complete, and delete tasks \\
+        \hline
+        UC-04 & Manage Habits & User & Add, view, complete daily, and delete habits \\
+        \hline
+        UC-05 & View Dashboard & User & See overview of stats, XP, level, rank, quotes \\
+        \hline
+        UC-06 & View Achievements & User & Check all 8 badges and unlock status \\
+        \hline
+        UC-07 & Export Report & User & Generate a text-based progress report file \\
+        \hline
+        UC-08 & Logout & User & End session and return to login screen \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Flowchart of Program Execution}
+
+
+Figure~\ref{fig:flowchart} presents the complete execution flow of the application from launch to exit.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{diagrams/flowchart.png}
+    \caption{Flowchart of Complete Program Execution}
+    \label{fig:flowchart}
+\end{figure}
+
+
+% ═══════════════════════════════════════════════════════════
+%  CHAPTER 3: OOP DESIGN AND METHODOLOGY
+% ═══════════════════════════════════════════════════════════
+\chapter{Object-Oriented Design and Methodology}
+
+\section{Methodology: Four-Layer Architecture}
+
+The project follows a clean \textbf{four-layer architecture} that separates concerns into distinct packages, ensuring modularity, testability, and maintainability.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{diagrams/architecture.png}
+    \caption{Four-Layer Software Architecture Diagram}
+    \label{fig:architecture}
+\end{figure}
+
+\begin{importantbox}[Design Philosophy]
+Each layer only communicates with the layer directly below it. The UI layer never directly accesses the database schema --- it goes through the service and model layers. This clean separation makes the code easier to maintain, test, and extend.
+\end{importantbox}
+
+\section{UML Class Diagram}
+
+Figure~\ref{fig:uml} presents the complete UML class diagram showing all 17 classes, their relationships (inheritance, interface implementation, composition, dependency), fields, and key methods.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{diagrams/uml_class_diagram.png}
+    \caption{Complete UML Class Diagram (17 Classes)}
+    \label{fig:uml}
+\end{figure}
+
+\section{Class Order List}
+
+The project contains \textbf{18 Java source files} organized across 4 packages plus the entry point:
+
+\begin{table}[H]
+    \centering
+    \caption{Complete Class Order List}
+    \label{tab:classorder}
+    \begin{tabular}{|c|l|l|l|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{\#} & \textbf{File Name} & \textbf{Package} & \textbf{Type} \\
+        \hline
+        1  & \texttt{Main.java}                 & (root)     & Entry Point \\
+        \hline
+        2  & \texttt{Activity.java}             & model      & Abstract Class \\
+        \hline
+        3  & \texttt{Task.java}                 & model      & Concrete Class \\
+        \hline
+        4  & \texttt{Habit.java}                & model      & Concrete Class \\
+        \hline
+        5  & \texttt{User.java}                 & model      & Data Class \\
+        \hline
+        6  & \texttt{Achievement.java}          & model      & Data Class \\
+        \hline
+        7  & \texttt{Priority.java}             & model      & Enum \\
+        \hline
+        8  & \texttt{Category.java}             & model      & Enum \\
+        \hline
+        9  & \texttt{Completable.java}          & service    & Interface \\
+        \hline
+        10 & \texttt{QuoteProvider.java}         & service    & Interface \\
+        \hline
+        11 & \texttt{MotivationalQuotes.java}    & service    & Service Class \\
+        \hline
+        12 & \texttt{GamificationEngine.java}    & service    & Service Class \\
+        \hline
+        13 & \texttt{InvalidInputException.java} & service    & Custom Exception \\
+        \hline
+        14 & \texttt{DatabaseManager.java}       & database   & Persistence Class \\
+        \hline
+        15 & \texttt{AppTheme.java}              & ui         & Theme/Design System \\
+        \hline
+        16 & \texttt{RoundedPanel.java}          & ui         & Custom Component \\
+        \hline
+        17 & \texttt{LoginScreen.java}           & ui         & Screen/View \\
+        \hline
+        18 & \texttt{DashboardScreen.java}       & ui         & Screen/View \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Class Descriptions}
+
+Below is a detailed description of each class, including its purpose, key fields, methods, and OOP significance.
+
+\subsection{Main.java (Entry Point)}
+\textbf{Purpose:} The sole entry point of the application. It configures the system look-and-feel, creates the \texttt{DatabaseManager} (which connects to SQLite and initializes tables), and launches the \texttt{LoginScreen}.\\
+\textbf{Key Design:} Uses \texttt{SwingUtilities.invokeLater()} (Swing's Event Dispatch Thread best practice) to ensure thread-safe GUI initialization.\\
+\textbf{OOP Principle:} Separation of Concerns --- \texttt{Main.java} contains zero business logic.
+
+\subsection{Activity.java (Abstract Base Class)}
+\textbf{Purpose:} Defines the common blueprint for all activities (\texttt{Task} and \texttt{Habit}). Declared as \texttt{abstract} so it cannot be instantiated directly.\\
+\textbf{Fields:} \texttt{id}, \texttt{userId}, \texttt{title}, \texttt{category} (type \texttt{Category}), \texttt{createdDate}, \texttt{completed}.\\
+\textbf{Methods:} Declares abstract \texttt{markCompleted(DatabaseManager db)} and \texttt{getActivityType()} which child classes must override.\\
+\textbf{OOP Principles:} Abstraction (abstract class), Encapsulation (private fields, public getters/setters), Interface Implementation (\texttt{implements Completable}).
+
+\subsection{Task.java}
+\textbf{Purpose:} Represents a user task with a deadline and priority. Extends \texttt{Activity}.\\
+\textbf{Own Fields:} \texttt{deadline} (String), \texttt{priority} (type \texttt{Priority}).\\
+\textbf{Key Methods:} \texttt{markCompleted()} --- sets \texttt{isCompleted} to true, updates DB status, and awards \textbf{10 XP}.\\
+\textbf{OOP Principles:} Inheritance (\texttt{extends Activity}), Method Overriding (\texttt{markCompleted()}, \texttt{getActivityType()}), Method Overloading (two constructors with different parameter counts), \texttt{super()} call.
+
+\subsection{Habit.java}
+\textbf{Purpose:} Represents a recurring daily habit. Extends \texttt{Activity}.\\
+\textbf{Own Fields:} \texttt{streak}, \texttt{bestStreak}, \texttt{lastCompletedDate}.\\
+\textbf{Key Methods:} \texttt{markCompleted()} --- increments streak (only once per day via date comparison), updates best streak if exceeded, and awards \textbf{5 XP}. \texttt{isDoneToday()} --- helper checking today's date.\\
+\textbf{OOP Principles:} Inheritance, Method Overriding (same method name as \texttt{Task.markCompleted()} but completely different behavior --- this is runtime polymorphism).
+
+\subsection{User.java}
+\textbf{Purpose:} Represents a registered user with their XP and computed properties.\\
+\textbf{Fields:} \texttt{id}, \texttt{username}, \texttt{password}, \texttt{xp}.\\
+\textbf{Key Methods:}
+\begin{itemize}
+    \item \texttt{getLevel()} --- \textbf{Computed property}. Not stored anywhere; calculated from XP using a threshold array every time it is called.
+    \item \texttt{getRankTitle()} --- Returns ``Beginner'', ``Apprentice'', ``Achiever'', ``Master'', or ``Grandmaster'' based on level ranges.
+    \item \texttt{setXp(int xp)} --- Validates that XP is non-negative before setting (defensive encapsulation).
+    \item \texttt{getXpForCurrentLevel()} / \texttt{getXpForNextLevel()} --- Used by the UI to render the XP progress bar.
+\end{itemize}
+\textbf{OOP Principles:} Encapsulation (validated setters, computed getters), \texttt{toString()} override.
+
+\subsection{Achievement.java}
+\textbf{Purpose:} Represents a gamification badge. Uses \texttt{final} fields for immutability of name/description/icon.\\
+\textbf{Key Methods:} \texttt{unlock()} --- controlled one-way setter (can unlock but never re-lock).\\
+\textbf{OOP Principles:} Encapsulation (\texttt{final} fields, controlled mutation).
+
+\subsection{Priority.java (Enum)}
+\textbf{Purpose:} Defines four priority levels: \texttt{LOW}, \texttt{MEDIUM}, \texttt{HIGH}, \texttt{URGENT}. Each constant carries its own \texttt{label} (String) and \texttt{color} (java.awt.Color).\\
+\textbf{Key Methods:} \texttt{fromString(String)} --- safely converts a database string back to an enum constant (returns \texttt{MEDIUM} as default).\\
+\textbf{OOP Principles:} Enum as a special class with fields, constructors, and methods.
+
+\subsection{Category.java (Enum)}
+\textbf{Purpose:} Defines five categories: \texttt{WORK}, \texttt{STUDY}, \texttt{HEALTH}, \texttt{PERSONAL}, \texttt{OTHER}. Each carries \texttt{label}, \texttt{icon}, and \texttt{color}.\\
+\textbf{OOP Principles:} Same as \texttt{Priority} --- enum with richer behavior.
+
+\subsection{Completable.java (Interface)}
+\textbf{Purpose:} Defines a contract that any completable activity must implement. Requires \texttt{markCompleted(DatabaseManager db)} and \texttt{getActivityType()}.\\
+\textbf{OOP Principles:} Interface-based abstraction, contract programming.
+
+\subsection{QuoteProvider.java (Interface)}
+\textbf{Purpose:} A simple interface requiring \texttt{getRandomQuote()}. Allows the dashboard to depend on the abstraction rather than the concrete \texttt{MotivationalQuotes} class.\\
+\textbf{OOP Principles:} Interface, Dependency Inversion.
+
+\subsection{MotivationalQuotes.java}
+\textbf{Purpose:} Stores 20 motivational quotes in an \texttt{ArrayList<String>} and returns a random one using \texttt{java.util.Random}. Implements \texttt{QuoteProvider}.\\
+\textbf{OOP Principles:} Interface implementation, Collections Framework (\texttt{ArrayList}, \texttt{List}).
+
+\subsection{GamificationEngine.java}
+\textbf{Purpose:} Static utility class that evaluates 8 achievement badges based on user stats (completed tasks, best streak, XP, level) and generates a progress summary string.\\
+\textbf{Achievements:} First Step (1 task), Task Master (10 tasks), Streak Starter (3-day streak), Week Warrior (7-day streak), Dedicated (30-day streak), Centurion (100 XP), Legend (Level 5), Grandmaster (Level 10).\\
+\textbf{OOP Principles:} Static methods, Collections (\texttt{ArrayList}), composition with \texttt{User}, \texttt{Task}, \texttt{Habit}, \texttt{Achievement}.
+
+\subsection{InvalidInputException.java}
+\textbf{Purpose:} A custom checked exception (\texttt{extends Exception}) for input validation errors during login/registration.\\
+\textbf{OOP Principles:} Custom Exception, Inheritance (\texttt{extends Exception}), \texttt{super()} constructor call.
+
+\subsection{DatabaseManager.java}
+\textbf{Purpose:} The single persistence class handling all SQLite CRUD operations. Creates tables on initialization, provides methods for user registration/login, task/habit CRUD, and XP updates.\\
+\textbf{Key Design Patterns:}
+\begin{itemize}
+    \item Uses \texttt{PreparedStatement} for SQL injection prevention
+    \item Uses \texttt{try-with-resources} for automatic resource cleanup
+    \item \texttt{CREATE TABLE IF NOT EXISTS} for idempotent schema initialization
+    \item Foreign key relationships between \texttt{users}, \texttt{tasks}, and \texttt{habits}
+\end{itemize}
+
+\subsection{AppTheme.java (Design System)}
+\textbf{Purpose:} Centralized design system class containing all color constants, font definitions, dimension values, and factory methods for creating pre-styled UI components (\texttt{createButton()}, \texttt{createTextField()}, \texttt{createPasswordField()}, \texttt{styleComboBox()}, \texttt{styleScrollPane()}, etc.).\\
+\textbf{Design:} Ensures visual consistency across the entire application. Any UI change only needs to happen in one place.
+
+\subsection{RoundedPanel.java}
+\textbf{Purpose:} A custom \texttt{JPanel} subclass that paints rounded-corner rectangles with optional gradient fills and border colors using \texttt{Graphics2D}.\\
+\textbf{OOP Principles:} Inheritance (\texttt{extends JPanel}), Method Overriding (\texttt{paintComponent()}), Constructor Overloading (solid vs. gradient).
+
+\subsection{LoginScreen.java}
+\textbf{Purpose:} The authentication screen with username and password fields, Sign In and Create Account buttons, and real-time validation feedback.\\
+\textbf{Key Design:}
+\begin{itemize}
+    \item Custom gradient glow background painted via \texttt{paintComponent()} override
+    \item Input validation via \texttt{validateInput()} throwing \texttt{InvalidInputException}
+    \item Registration success uses a \texttt{javax.swing.Timer} for a brief ``Account created!'' message before auto-redirecting
+    \item \texttt{passField.addActionListener()} enables Enter key to submit
+\end{itemize}
+
+\subsection{DashboardScreen.java}
+\textbf{Purpose:} The main application screen displaying the complete user dashboard with sidebar stats, task/habit lists, action buttons, and all core interactions.\\
+\textbf{Key Components:}
+\begin{itemize}
+    \item \textbf{Sidebar:} Avatar with gradient, username, level/rank, XP progress bar, stats (Tasks Done, Best Streak, Habits Today, Total XP)
+    \item \textbf{Task Panel:} Custom \texttt{TaskRenderer} showing color-coded priority dots, overdue/today alerts, deadline info
+    \item \textbf{Habit Panel:} Custom \texttt{HabitRenderer} showing streak info, done-today status
+    \item \textbf{Action Buttons:} Add Task, Add Habit, Mark Done, Delete, Badges, Export, Logout
+    \item \textbf{Themed Dialogs:} Add Task and Add Habit dialogs with dark-themed input fields and combo boxes
+\end{itemize}
+
+\section{OOP Principles Summary}
+
+Table~\ref{tab:oopsummary} provides a consolidated mapping of all OOP principles demonstrated in this project, along with the specific classes and mechanisms that implement each principle.
+
+\begin{table}[H]
+    \centering
+    \caption{OOP Principles and Their Implementations}
+    \label{tab:oopsummary}
+    \begin{tabular}{|p{3.2cm}|p{4.3cm}|p{5.8cm}|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{OOP Principle} & \textbf{Where Applied} & \textbf{Implementation Detail} \\
+        \hline
+        Abstraction & \texttt{Activity.java} & Abstract class with abstract methods \texttt{markCompleted()} and \texttt{getActivityType()} \\
+        \hline
+        Inheritance & \texttt{Task}, \texttt{Habit}, \texttt{RoundedPanel}, \texttt{InvalidInputException} & \texttt{extends Activity}, \texttt{extends JPanel}, \texttt{extends Exception} with \texttt{super()} calls \\
+        \hline
+        Encapsulation & \texttt{User}, \texttt{Achievement}, all model classes & Private fields, validated setters, computed getters (\texttt{getLevel()}), \texttt{final} fields \\
+        \hline
+        Polymorphism (Runtime) & \texttt{Task.markCompleted()}, \texttt{Habit.markCompleted()} & Same method name, different behavior; dynamic dispatch in \texttt{DashboardScreen} \\
+        \hline
+        Polymorphism (Compile) & \texttt{Task}, \texttt{Habit}, \texttt{RoundedPanel} constructors & Constructor overloading with different parameter counts \\
+        \hline
+        Interface & \texttt{Completable}, \texttt{QuoteProvider} & Contracts implemented by \texttt{Activity} and \texttt{MotivationalQuotes} respectively \\
+        \hline
+        Enum with Behavior & \texttt{Priority}, \texttt{Category} & Fields, constructors, methods, and \texttt{fromString()} factory methods \\
+        \hline
+        Custom Exception & \texttt{InvalidInputException} & \texttt{extends Exception}; thrown in \texttt{LoginScreen.validateInput()} \\
+        \hline
+        Collections Framework & Throughout all packages & \texttt{ArrayList}, \texttt{List}, enhanced for-loops for tasks, habits, achievements, quotes \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Design Patterns Used}
+
+Although not formally named in the code, several well-known design patterns are implicitly applied throughout the project:
+
+\begin{table}[H]
+    \centering
+    \caption{Design Patterns Applied in the Project}
+    \label{tab:patterns}
+    \begin{tabular}{|l|p{3.5cm}|p{7cm}|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{Pattern} & \textbf{Where Applied} & \textbf{Description} \\
+        \hline
+        Factory Method & \texttt{Priority.fromString()}, \texttt{Category.fromString()} & Static methods that safely create enum instances from string input with default fallbacks \\
+        \hline
+        Centralized Theme (Token-based Design) & \texttt{AppTheme.java} & All colors, fonts, and UI factory methods centralized in one class; similar to a design token system \\
+        \hline
+        Template Method & \texttt{Activity.java} & Abstract class defines the skeleton (common fields, getters); subclasses fill in \texttt{markCompleted()} and \texttt{getActivityType()} \\
+        \hline
+        Strategy (via Interface) & \texttt{QuoteProvider} interface & \texttt{DashboardScreen} depends on the \texttt{QuoteProvider} interface, not on the concrete \texttt{MotivationalQuotes} class; allows swapping implementations \\
+        \hline
+        Data Access Object (DAO) & \texttt{DatabaseManager.java} & Single class encapsulates all database access logic, shielding the rest of the application from SQL details \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Key Interaction Sequence: Completing a Task}
+
+To illustrate how the four layers interact during a typical operation, the following describes the complete sequence of events when a user completes a task:
+
+\begin{enumerate}[label=\textbf{S\arabic*.}]
+    \item \textbf{UI Layer:} User selects a task in the \texttt{JList} and clicks ``\ding{51} Mark Done'' button in \texttt{DashboardScreen}
+    \item \textbf{UI Layer:} The action listener retrieves the selected \texttt{Task} object from the list model
+    \item \textbf{Model Layer:} The code calls \texttt{item.markCompleted(db)} on an \texttt{Activity} reference (runtime polymorphism)
+    \item \textbf{Model Layer:} Java's dynamic dispatch invokes \texttt{Task.markCompleted()}, which:
+    \begin{itemize}
+        \item Sets \texttt{isCompleted = true} via \texttt{setCompleted()}
+        \item Calls \texttt{db.updateTaskStatus(id, 1)} to persist the status change
+        \item Calls \texttt{db.increaseUserXp(userId, 10)} to award 10 XP
+    \end{itemize}
+    \item \textbf{Database Layer:} \texttt{DatabaseManager} executes two \texttt{UPDATE} SQL statements using \texttt{PreparedStatement}
+    \item \textbf{UI Layer:} Dashboard refreshes --- \texttt{refreshUser()} reloads XP from DB, sidebar updates level/rank/XP bar, task list is reloaded showing the task as completed
+    \item \textbf{Service Layer:} On next badge check, \texttt{GamificationEngine.evaluateAchievements()} re-evaluates all 8 badges against updated stats
+\end{enumerate}
+
+\begin{successbox}[Layer Interaction Summary]
+This single user action traverses all four architectural layers: \textbf{UI} $\rightarrow$ \textbf{Model} $\rightarrow$ \textbf{Database} $\rightarrow$ \textbf{UI} (refresh) $\rightarrow$ \textbf{Service} (gamification), demonstrating the clean separation of concerns in practice.
+\end{successbox}
+
+% ═══════════════════════════════════════════════════════════
+%  CHAPTER 4: IMPLEMENTATION AND CORE OOP PRINCIPLES
+% ═══════════════════════════════════════════════════════════
+\chapter{Implementation and Core OOP Principles}
+
+This chapter presents the key OOP principles applied in the project with corresponding code snippets that demonstrate each concept.
+
+\section{Abstraction}
+
+\textbf{Concept:} Abstraction hides internal complexity and exposes only essential features. An abstract class cannot be instantiated directly.
+
+\textbf{Implementation:} The \texttt{Activity} class is declared \texttt{abstract} and implements the \texttt{Completable} interface. It defines two abstract methods that child classes must implement.
+
+\begin{lstlisting}[caption={Activity.java --- Abstract Class with Interface Implementation}, label={lst:abstraction}]
+public abstract class Activity implements Completable {
+
+    private int id;
+    private int userId;
+    private String title;
+    private Category category;
+    private String createdDate;
+    private boolean completed;
+
+    public Activity(int id, int userId, String title, Category category,
+                    String createdDate, boolean completed) {
+        this.id = id;
+        this.userId = userId;
+        this.title = title;
+        this.category = category;
+        this.createdDate = createdDate;
+        this.completed = completed;
+    }
+
+    // Abstract methods --- child classes MUST implement
+    @Override
+    public abstract void markCompleted(DatabaseManager db);
+
+    @Override
+    public abstract String getActivityType();
+
+    // Getters and setters (encapsulation)
+    public int getId() { return id; }
+    public String getTitle() { return title; }
+    public boolean isCompleted() { return completed; }
+    public void setCompleted(boolean completed) { this.completed = completed; }
+}
+\end{lstlisting}
+
+\section{Inheritance}
+
+\textbf{Concept:} Inheritance allows a child class to inherit fields and methods from a parent class, promoting code reuse.
+
+\textbf{Implementation:} Both \texttt{Task} and \texttt{Habit} extend \texttt{Activity} using the \texttt{extends} keyword and invoke the parent constructor via \texttt{super()}.
+
+\begin{lstlisting}[caption={Task.java --- Inheriting from Activity}, label={lst:inheritance}]
+public class Task extends Activity {
+
+    // Task-specific fields (NOT in Activity)
+    private String deadline;
+    private Priority priority;
+
+    // Full constructor --- calls super() to initialize parent fields
+    public Task(int id, int userId, String title, String deadline,
+                Priority priority, Category category,
+                String createdDate, boolean isCompleted) {
+        super(id, userId, title, category, createdDate, isCompleted);
+        this.deadline = deadline;
+        this.priority = priority;
+    }
+
+    // Simplified constructor --- for creating new tasks
+    public Task(int id, int userId, String title, String deadline,
+                Priority priority, Category category) {
+        super(id, userId, title, category,
+              java.time.LocalDate.now().toString(), false);
+        this.deadline = deadline;
+        this.priority = priority;
+    }
+}
+\end{lstlisting}
+
+\section{Encapsulation}
+
+\textbf{Concept:} Encapsulation bundles data (fields) and methods into a single unit and restricts direct access to internal state using access modifiers.
+
+\textbf{Implementation:} The \texttt{User} class demonstrates:
+\begin{itemize}
+    \item All fields are \texttt{private}
+    \item \texttt{setXp()} validates input before setting
+    \item \texttt{getLevel()} is a \textbf{computed property} --- not stored, but calculated from XP every time
+\end{itemize}
+
+\begin{lstlisting}[caption={User.java --- Encapsulation with Computed Properties}, label={lst:encapsulation}]
+public class User {
+
+    private int id;
+    private String username;
+    private String password;
+    private int xp;
+
+    // Validated setter --- defensive encapsulation
+    public void setXp(int xp) {
+        if (xp >= 0) {
+            this.xp = xp;
+        }
+    }
+
+    // COMPUTED PROPERTY --- Level is NOT stored, it is calculated
+    // from XP using a threshold array every time this is called
+    public int getLevel() {
+        int[] thresholds = {0, 50, 120, 200, 350, 500, 750, 1000, 1500, 2000};
+        int level = 1;
+        for (int i = 0; i < thresholds.length; i++) {
+            if (xp >= thresholds[i]) {
+                level = i + 1;
+            }
+        }
+        return Math.min(level, 10);
+    }
+
+    public String getRankTitle() {
+        int level = getLevel();
+        if (level <= 2) return "Beginner";
+        if (level <= 4) return "Apprentice";
+        if (level <= 6) return "Achiever";
+        if (level <= 8) return "Master";
+        return "Grandmaster";
+    }
+}
+\end{lstlisting}
+
+\section{Polymorphism}
+
+\subsection{Method Overriding (Runtime Polymorphism)}
+
+\textbf{Concept:} A child class provides its own implementation of a method defined in the parent. Java decides at \textbf{runtime} which version to call based on the actual object type.
+
+\textbf{Implementation:} Both \texttt{Task} and \texttt{Habit} override \texttt{markCompleted()}, but with \textbf{completely different behavior}:
+
+\begin{lstlisting}[caption={Task.markCompleted() --- Awards 10 XP}, label={lst:poly_task}]
+// In Task.java
+@Override
+public void markCompleted(DatabaseManager db) {
+    if (!isCompleted()) {
+        setCompleted(true);
+        db.updateTaskStatus(getId(), 1);
+        db.increaseUserXp(getUserId(), 10);  // Tasks give 10 XP
+    }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Habit.markCompleted() --- Awards 5 XP + Streak Logic}, label={lst:poly_habit}]
+// In Habit.java
+@Override
+public void markCompleted(DatabaseManager db) {
+    String today = java.time.LocalDate.now().toString();
+
+    // Only allow one completion per day
+    if (!today.equals(lastCompletedDate)) {
+        this.streak++;
+        this.lastCompletedDate = today;
+
+        // Track the best streak ever achieved
+        if (this.streak > this.bestStreak) {
+            this.bestStreak = this.streak;
+        }
+
+        db.updateHabitStreak(getId(), this.streak, this.bestStreak, today);
+        db.increaseUserXp(getUserId(), 5);  // Habits give 5 XP
+    }
+}
+\end{lstlisting}
+
+\textbf{Dynamic Dispatch in DashboardScreen:}
+\begin{lstlisting}[caption={Runtime Polymorphism --- Dynamic Dispatch in Action}, label={lst:dispatch}]
+// In DashboardScreen.java --- the variable type is Activity (parent)
+// but the actual object is either Task or Habit
+Activity item = (selT != null) ? selT : selH;
+item.markCompleted(db);  // Java decides at RUNTIME which version to call!
+int xp = item.getActivityType().equals("Task") ? 10 : 5;
+\end{lstlisting}
+
+\subsection{Method Overloading (Compile-time Polymorphism)}
+
+\textbf{Concept:} Multiple methods (or constructors) in the same class share the same name but have different parameter lists.
+
+\textbf{Implementation:} Both \texttt{Task} and \texttt{Habit} have \textbf{two constructors}:
+\begin{itemize}
+    \item A \textbf{full constructor} (all fields) --- used when loading from database
+    \item A \textbf{simplified constructor} (fewer fields with defaults) --- used when creating new objects
+\end{itemize}
+
+\begin{lstlisting}[caption={Constructor Overloading in Habit.java}, label={lst:overloading}]
+// Constructor 1: Full --- for loading from database (8 parameters)
+public Habit(int id, int userId, String title, Category category,
+             int streak, int bestStreak, String lastCompletedDate,
+             String createdDate) {
+    super(id, userId, title, category, createdDate, false);
+    this.streak = streak;
+    this.bestStreak = bestStreak;
+    this.lastCompletedDate = (lastCompletedDate == null) ? "" : lastCompletedDate;
+}
+
+// Constructor 2: Simplified --- for creating new habits (4 parameters)
+public Habit(int id, int userId, String title, Category category) {
+    super(id, userId, title, category,
+          java.time.LocalDate.now().toString(), false);
+    this.streak = 0;
+    this.bestStreak = 0;
+    this.lastCompletedDate = "";
+}
+\end{lstlisting}
+
+\section{Interface}
+
+\textbf{Concept:} An interface defines a contract (set of abstract methods) that implementing classes must fulfill, without specifying how.
+
+\begin{lstlisting}[caption={Completable.java and QuoteProvider.java --- Interfaces}, label={lst:interfaces}]
+// Interface 1: Contract for any completable activity
+public interface Completable {
+    void markCompleted(DatabaseManager db);
+    String getActivityType();
+}
+
+// Interface 2: Contract for any quote provider
+public interface QuoteProvider {
+    String getRandomQuote();
+}
+\end{lstlisting}
+
+\textbf{Usage:} \texttt{Activity} implements \texttt{Completable}. \texttt{MotivationalQuotes} implements \texttt{QuoteProvider}. The \texttt{DashboardScreen} stores quotes via the interface type:
+\begin{lstlisting}[caption={Interface Type Usage in DashboardScreen}, label={lst:interface_usage}]
+private QuoteProvider quoteProvider;  // Interface type, not concrete!
+
+public DashboardScreen(DatabaseManager db, User user) {
+    this.quoteProvider = new MotivationalQuotes();  // Concrete impl
+}
+
+// Later: called via interface reference
+String quote = quoteProvider.getRandomQuote();
+\end{lstlisting}
+
+\section{Enum with Behavior}
+
+\textbf{Concept:} Java enums are special classes. Each constant can carry its own fields, constructor, and methods.
+
+\begin{lstlisting}[caption={Priority.java --- Enum with Fields, Constructor, and Factory Method}, label={lst:enum}]
+public enum Priority {
+    LOW("Low", new Color(0, 184, 148)),       // green
+    MEDIUM("Medium", new Color(253, 203, 110)), // yellow
+    HIGH("High", new Color(255, 118, 67)),     // orange
+    URGENT("Urgent", new Color(233, 69, 96));  // red
+
+    private final String label;
+    private final Color color;
+
+    // Enum constructor --- called ONCE for each constant above
+    Priority(String label, Color color) {
+        this.label = label;
+        this.color = color;
+    }
+
+    public String getLabel() { return label; }
+    public Color getColor() { return color; }
+
+    // Factory method: safely converts a String to Priority
+    public static Priority fromString(String text) {
+        if (text == null) return MEDIUM;
+        for (Priority p : Priority.values()) {
+            if (p.name().equalsIgnoreCase(text)) return p;
+        }
+        return MEDIUM;  // Safe default
+    }
+}
+\end{lstlisting}
+
+\section{Exception Handling}
+
+\textbf{Concept:} Exception handling provides a structured way to handle errors using \texttt{try-catch-throw-throws} and custom exception classes.
+
+\begin{lstlisting}[caption={Custom Exception and Usage in LoginScreen}, label={lst:exception}]
+// Custom Exception class (extends Exception)
+public class InvalidInputException extends Exception {
+    public InvalidInputException(String message) {
+        super(message);  // Pass message to parent Exception
+    }
+}
+
+// In LoginScreen.java --- throw and throws
+private void validateInput(String u, String p) throws InvalidInputException {
+    if (u.isEmpty()) throw new InvalidInputException("Username cannot be empty.");
+    if (p.isEmpty()) throw new InvalidInputException("Password cannot be empty.");
+    if (u.length() < 3) throw new InvalidInputException("Username must be 3+ characters.");
+    if (p.length() < 3) throw new InvalidInputException("Password must be 3+ characters.");
+}
+
+// Catching the custom exception
+private void handleLogin(JTextField uf, JPasswordField pf, JLabel st) {
+    try {
+        String u = uf.getText().trim();
+        String p = new String(pf.getPassword());
+        validateInput(u, p);  // May throw InvalidInputException
+        User user = db.loginUser(u, p);
+        // ... success logic
+    } catch (InvalidInputException ex) {
+        st.setForeground(AppTheme.DANGER);
+        st.setText(ex.getMessage());
+    }
+}
+\end{lstlisting}
+
+\textbf{try-with-resources} in \texttt{DatabaseManager}:
+\begin{lstlisting}[caption={try-with-resources for Automatic Resource Cleanup}, label={lst:trywith}]
+// PreparedStatement is auto-closed when the try block exits
+public User loginUser(String username, String password) {
+    String sql = "SELECT * FROM users WHERE username = ? AND password = ?";
+    try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        pstmt.setString(1, username);  // Prevents SQL injection
+        pstmt.setString(2, password);
+        ResultSet rs = pstmt.executeQuery();
+        if (rs.next()) {
+            return new User(
+                rs.getInt("id"),
+                rs.getString("username"),
+                rs.getString("password"),
+                rs.getInt("xp")
+            );
+        }
+    } catch (SQLException e) {
+        System.out.println("[DB ERROR] Login failed: " + e.getMessage());
+    }
+    return null;
+}
+\end{lstlisting}
+
+\section{Collections Framework}
+
+\textbf{Implementation:} \texttt{ArrayList} and \texttt{List} are used extensively for storing tasks, habits, achievements, and motivational quotes. Enhanced for-loops are used for iteration.
+
+\begin{lstlisting}[caption={Collections Usage in GamificationEngine}, label={lst:collections}]
+public static List<Achievement> evaluateAchievements(
+        User user, List<Task> tasks, List<Habit> habits) {
+
+    List<Achievement> achievements = new ArrayList<>();
+
+    // Count completed tasks using enhanced for-loop
+    int completedTasks = 0;
+    for (Task t : tasks) {
+        if (t.isCompleted()) completedTasks++;
+    }
+
+    // Find best streak among all habits
+    int bestStreak = 0;
+    for (Habit h : habits) {
+        if (h.getBestStreak() > bestStreak) {
+            bestStreak = h.getBestStreak();
+        }
+    }
+
+    // Create and evaluate badges
+    Achievement firstStep = new Achievement(
+        "First Step", "Complete your first task", "*");
+    if (completedTasks >= 1) firstStep.unlock();
+    achievements.add(firstStep);
+    // ... 7 more badges
+    return achievements;
+}
+\end{lstlisting}
+
+
+% ═══════════════════════════════════════════════════════════
+%  CHAPTER 5: DATABASE DESIGN
+% ═══════════════════════════════════════════════════════════
+\chapter{Database Design}
+
+\section{Database Schema}
+
+The application uses a SQLite database (\texttt{organizer.db}) with three tables connected via foreign key relationships.
+
+\begin{lstlisting}[style=lightsql, caption={SQLite Database Schema (setup.sql)}, label={lst:schema}]
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT UNIQUE NOT NULL,
+    password TEXT NOT NULL,
+    xp INTEGER DEFAULT 0,
+    created_date TEXT DEFAULT (date('now'))
+);
+
+CREATE TABLE IF NOT EXISTS tasks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    deadline TEXT NOT NULL,
+    priority TEXT DEFAULT 'MEDIUM',
+    category TEXT DEFAULT 'OTHER',
+    is_completed INTEGER DEFAULT 0,
+    created_date TEXT DEFAULT (date('now')),
+    FOREIGN KEY(user_id) REFERENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS habits (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    category TEXT DEFAULT 'OTHER',
+    streak INTEGER DEFAULT 0,
+    best_streak INTEGER DEFAULT 0,
+    last_completed_date TEXT DEFAULT '',
+    created_date TEXT DEFAULT (date('now')),
+    FOREIGN KEY(user_id) REFERENCES users(id)
+);
+\end{lstlisting}
+
+\section{Entity-Relationship Diagram}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{diagrams/er_diagram.png}
+    \caption{Entity-Relationship Diagram --- One-to-Many Relationships}
+    \label{fig:erd}
+\end{figure}
+
+
+\section{Database Operations Summary}
+
+\begin{table}[H]
+    \centering
+    \caption{CRUD Operations in DatabaseManager}
+    \label{tab:crud}
+    \begin{tabular}{|l|l|l|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{Operation} & \textbf{Method} & \textbf{SQL Type} \\
+        \hline
+        Register User      & \texttt{registerUser()}       & INSERT \\
+        \hline
+        Login User          & \texttt{loginUser()}          & SELECT \\
+        \hline
+        Refresh User        & \texttt{refreshUser()}        & SELECT \\
+        \hline
+        Add Task            & \texttt{addTask()}            & INSERT \\
+        \hline
+        Get User Tasks      & \texttt{getUserTasks()}       & SELECT (ordered) \\
+        \hline
+        Update Task Status  & \texttt{updateTaskStatus()}   & UPDATE \\
+        \hline
+        Delete Task         & \texttt{deleteTask()}         & DELETE \\
+        \hline
+        Add Habit           & \texttt{addHabit()}           & INSERT \\
+        \hline
+        Get User Habits     & \texttt{getUserHabits()}      & SELECT (ordered) \\
+        \hline
+        Update Habit Streak & \texttt{updateHabitStreak()}  & UPDATE \\
+        \hline
+        Delete Habit        & \texttt{deleteHabit()}        & DELETE \\
+        \hline
+        Increase XP         & \texttt{increaseUserXp()}     & UPDATE \\
+        \hline
+    \end{tabular}
+\end{table}
+
+
+% ═══════════════════════════════════════════════════════════
+%  CHAPTER 6: GUI DESIGN AND FEATURES
+% ═══════════════════════════════════════════════════════════
+\chapter{GUI Design and Features}
+
+\section{Design System (AppTheme.java)}
+
+The application uses a centralized design system defined in \texttt{AppTheme.java}. All colors, fonts, and UI factory methods are declared as \texttt{public static final} constants, ensuring perfect visual consistency across every screen.
+
+\begin{table}[H]
+    \centering
+    \caption{Color Palette Used in the Application}
+    \label{tab:colors}
+    \begin{tabular}{|l|l|l|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{Color Name} & \textbf{RGB Value} & \textbf{Usage} \\
+        \hline
+        BG\_DARK & (18, 18, 30) & Main window background \\
+        \hline
+        BG\_CARD & (25, 28, 50) & Card and panel backgrounds \\
+        \hline
+        BG\_INPUT & (35, 38, 65) & Text field and combo box backgrounds \\
+        \hline
+        ACCENT (Red) & (233, 69, 96) & Primary action buttons, branding \\
+        \hline
+        ACCENT\_BLUE & (86, 123, 255) & Secondary buttons, focus highlights \\
+        \hline
+        ACCENT\_TEAL & (0, 206, 158) & Success states, XP bar, completed habits \\
+        \hline
+        ACCENT\_PURPLE & (138, 82, 232) & Rank display, badge button, avatar \\
+        \hline
+        TEXT\_PRIMARY & (235, 235, 250) & Main text color \\
+        \hline
+        TEXT\_MUTED & (90, 94, 120) & Secondary labels and hints \\
+        \hline
+        DANGER & (255, 71, 87) & Overdue tasks, error messages \\
+        \hline
+        WARNING & (255, 196, 56) & Due-today tasks \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Feature Showcase}
+
+\subsection{Login and Registration Screen}
+The login screen features:
+\begin{itemize}
+    \item A dark background with a subtle red-to-transparent gradient glow at the top
+    \item Centered card layout with app title, subtitle, and form fields
+    \item Real-time validation feedback (red error messages for invalid input, green success for registration)
+    \item Focus-aware text fields with blue border highlights
+    \item Enter key navigation (username field $\rightarrow$ password field $\rightarrow$ submit)
+    \item Auto-redirect after successful registration with a brief ``Account created!'' confirmation
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.42\textwidth]{screenshots/01_login_screen.png}
+    \caption{Login Screen --- Dark-themed with Gradient Glow}
+    \label{fig:login_ss}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.42\textwidth]{screenshots/02_registration_success.png}
+    \caption{Registration Success --- Green Confirmation Message}
+    \label{fig:reg_ss}
+\end{figure}
+
+\subsection{Main Dashboard}
+The dashboard screen features:
+\begin{itemize}
+    \item \textbf{Sidebar:} User avatar (gradient-painted circle with initial), username, level with rank title, XP progress bar, and stats panel (Tasks Done, Best Streak, Habits Today, Total XP)
+    \item \textbf{Welcome Header:} Time-aware greeting (``Good morning/afternoon/evening, [username]'') with a randomly selected motivational quote
+    \item \textbf{Task Panel:} Lists pending tasks with color-coded priority dots (green/yellow/orange/red), deadline display, and smart alerts:
+    \begin{itemize}
+        \item \textcolor{red}{\textbf{Red}} --- Task is overdue (deadline has passed)
+        \item \textcolor{orange}{\textbf{Yellow}} --- Task is due today
+        \item \textcolor{white}{\textbf{White}} --- Task is upcoming
+    \end{itemize}
+    \item \textbf{Habit Panel:} Lists all habits with streak info, best-streak record, category labels, and green/yellow status dots
+    \item \textbf{Action Bar:} 7 themed buttons --- Add Task, Add Habit, Mark Done, Delete, Badges, Export, Logout
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{screenshots/03_dashboard.png}
+    \caption{Main Dashboard --- Sidebar, Tasks, Habits, and Action Bar}
+    \label{fig:dashboard_ss}
+\end{figure}
+
+\subsection{Add Task Dialog}
+A dark-themed modal dialog with four fields:
+\begin{enumerate}
+    \item \textbf{Title} --- free text input with validation (cannot be empty)
+    \item \textbf{Deadline} --- pre-filled with today's date (YYYY-MM-DD format)
+    \item \textbf{Priority} --- dropdown combo box (Low, Medium, High, Urgent)
+    \item \textbf{Category} --- dropdown combo box (Work, Study, Health, Personal, Other)
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{screenshots/04_add_task_dialog.png}
+    \caption{Add Task Dialog --- Title, Deadline, Priority, and Category Fields}
+    \label{fig:addtask_ss}
+\end{figure}
+
+\subsection{Add Habit Dialog}
+A simpler dark-themed modal dialog with two fields:
+\begin{enumerate}
+    \item \textbf{Habit Name} --- free text input
+    \item \textbf{Category} --- dropdown combo box
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.42\textwidth]{screenshots/05_add_habit_dialog.png}
+    \caption{Add Habit Dialog --- Name and Category Fields}
+    \label{fig:addhabit_ss}
+\end{figure}
+
+\subsection{Achievement Badges}
+The badges screen shows all 8 unlockable achievements:
+
+\begin{table}[H]
+    \centering
+    \caption{Achievement Badge System}
+    \label{tab:badges}
+    \begin{tabular}{|c|l|l|l|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{Icon} & \textbf{Badge Name} & \textbf{Condition} & \textbf{Description} \\
+        \hline
+        * & First Step & Complete 1 task & Complete your first task \\
+        \hline
+        \# & Task Master & Complete 10 tasks & Become a task completion expert \\
+        \hline
+        \textasciitilde & Streak Starter & 3-day streak & Reach a 3-day habit streak \\
+        \hline
+        ! & Week Warrior & 7-day streak & Maintain a 7-day streak \\
+        \hline
+        @ & Dedicated & 30-day streak & Reach a 30-day streak \\
+        \hline
+        + & Centurion & 100 XP earned & Earn 100 experience points \\
+        \hline
+        \$ & Legend & Reach Level 5 & Achieve Achiever rank \\
+        \hline
+        \& & Grandmaster & Reach Level 10 & Achieve the highest rank \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.42\textwidth]{screenshots/06_badges_dialog.png}
+    \caption{Achievement Badges Dialog --- 8 Badges with Locked/Unlocked Status}
+    \label{fig:badges_ss}
+\end{figure}
+
+\subsection{XP and Leveling System}
+
+\begin{table}[H]
+    \centering
+    \caption{XP Thresholds and Rank System}
+    \label{tab:ranks}
+    \begin{tabular}{|c|c|l|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{Level} & \textbf{XP Required} & \textbf{Rank Title} \\
+        \hline
+        1 & 0 & Beginner \\
+        \hline
+        2 & 50 & Beginner \\
+        \hline
+        3 & 120 & Apprentice \\
+        \hline
+        4 & 200 & Apprentice \\
+        \hline
+        5 & 350 & Achiever \\
+        \hline
+        6 & 500 & Achiever \\
+        \hline
+        7 & 750 & Master \\
+        \hline
+        8 & 1000 & Master \\
+        \hline
+        9 & 1500 & Grandmaster \\
+        \hline
+        10 & 2000 & Grandmaster \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item Completing a \textbf{Task} awards \textbf{10 XP}
+    \item Completing a \textbf{Habit} (daily) awards \textbf{5 XP}
+    \item XP progress bar in the sidebar shows progress toward the next level
+\end{itemize}
+
+\subsection{Progress Report Export}
+Clicking the ``Export'' button generates a \texttt{.txt} file named \texttt{[username]\_report.txt} containing:
+\begin{itemize}
+    \item User info (name, level, rank, XP, date)
+    \item List of completed tasks with priority labels
+    \item List of pending tasks with deadlines
+    \item All habits with current and best streaks
+    \item All achievement badges with locked/unlocked status
+\end{itemize}
+
+\subsection{Smart Overdue and Today Alerts}
+The \texttt{TaskRenderer} inner class compares each task's deadline with \texttt{LocalDate.now()} to determine visual styling:
+
+\begin{lstlisting}[caption={Smart Alert Logic in TaskRenderer}, label={lst:smartalert}]
+String today = LocalDate.now().toString();
+boolean overdue = t.getDeadline().compareTo(today) < 0;
+boolean dueToday = t.getDeadline().equals(today);
+
+// Title color changes based on urgency
+titleLbl.setForeground(
+    overdue ? AppTheme.DANGER :         // RED for overdue
+    dueToday ? AppTheme.WARNING :       // YELLOW for today
+    AppTheme.TEXT_PRIMARY               // WHITE for upcoming
+);
+
+// Detail label adds alert text
+if (overdue) detail += "  OVERDUE!";
+else if (dueToday) detail += "  TODAY";
+\end{lstlisting}
+
+\subsection{Custom Painted Components}
+
+The application uses several custom-painted Swing components via \texttt{paintComponent()} override:
+
+\begin{lstlisting}[caption={RoundedPanel --- Custom JPanel with Gradient Fill}, label={lst:roundedpanel}]
+@Override
+protected void paintComponent(Graphics g) {
+    super.paintComponent(g);
+    Graphics2D g2 = (Graphics2D) g.create();
+    g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                        RenderingHints.VALUE_ANTIALIAS_ON);
+
+    if (gradientEnd != null) {
+        GradientPaint gp = new GradientPaint(
+            0, 0, gradientStart, getWidth(), 0, gradientEnd);
+        g2.setPaint(gp);
+    } else {
+        g2.setColor(gradientStart);
+    }
+
+    g2.fillRoundRect(0, 0, getWidth(), getHeight(),
+                     cornerRadius, cornerRadius);
+
+    if (drawBorder && borderColor != null) {
+        g2.setColor(borderColor);
+        g2.setStroke(new BasicStroke(1));
+        g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1,
+                         cornerRadius, cornerRadius);
+    }
+    g2.dispose();
+}
+\end{lstlisting}
+
+
+% ═══════════════════════════════════════════════════════════
+%  CHAPTER 7: TESTING AND RESULTS
+% ═══════════════════════════════════════════════════════════
+\chapter{Testing and Results}
+
+\section{Test Plan}
+
+Testing was conducted at four levels to ensure correctness, reliability, and user experience quality.
+
+\subsection{Unit Testing}
+
+Unit tests focused on individual class logic and data integrity:
+
+\begin{table}[H]
+    \centering
+    \caption{Unit Test Cases}
+    \label{tab:unittests}
+    \begin{tabular}{|c|p{4cm}|p{4.5cm}|p{3cm}|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{TC\#} & \textbf{Component} & \textbf{Test Description} & \textbf{Result} \\
+        \hline
+        UT-01 & User.getLevel() & XP=0 returns Level 1 & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-02 & User.getLevel() & XP=350 returns Level 5 & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-03 & User.getLevel() & XP=2000 returns Level 10 & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-04 & User.getRankTitle() & Level 1 returns ``Beginner'' & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-05 & User.getRankTitle() & Level 10 returns ``Grandmaster'' & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-06 & User.setXp() & Negative XP is rejected & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-07 & Task.markCompleted() & Awards 10 XP correctly & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-08 & Habit.markCompleted() & Streak increments on first daily completion & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-09 & Habit.markCompleted() & Second call same day does not increment & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-10 & Habit.isDoneToday() & Returns true after completion & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-11 & Priority.fromString() & ``HIGH'' returns Priority.HIGH & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-12 & Priority.fromString() & null returns Priority.MEDIUM & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-13 & Category.fromString() & Invalid string returns OTHER & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-14 & Achievement.unlock() & unlocked becomes true & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-15 & GamificationEngine & 1 completed task unlocks ``First Step'' & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UT-16 & MotivationalQuotes & getRandomQuote() returns non-null & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Integration Testing}
+
+Integration tests verified end-to-end flows involving multiple components:
+
+\begin{table}[H]
+    \centering
+    \caption{Integration Test Cases}
+    \label{tab:inttests}
+    \begin{tabular}{|c|p{5cm}|p{5cm}|c|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{TC\#} & \textbf{Scenario} & \textbf{Expected Behavior} & \textbf{Result} \\
+        \hline
+        IT-01 & Register new user ``testuser'' & User created in DB, auto-login, dashboard loads & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        IT-02 & Register duplicate username & Error message ``Username already taken'' displayed & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        IT-03 & Login with wrong password & Error message ``Incorrect username or password'' & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        IT-04 & Add task $\rightarrow$ verify in list & Task appears in task panel with correct priority dot & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        IT-05 & Complete task $\rightarrow$ check XP & User XP increases by 10, sidebar updates & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        IT-06 & Complete habit $\rightarrow$ check streak & Streak increments, best streak updates if exceeded & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        IT-07 & Delete task with confirmation & Task removed from list and database & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        IT-08 & Export report & \texttt{.txt} file created with correct content & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        IT-09 & Logout $\rightarrow$ Login again & Data persists across sessions & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        IT-10 & Overdue task display & Task with past deadline shows red + ``OVERDUE!'' & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Testing Environment}
+
+\begin{table}[H]
+    \centering
+    \caption{Testing Environment}
+    \label{tab:testenv}
+    \begin{tabular}{|l|l|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{Component} & \textbf{Details} \\
+        \hline
+        Operating System & Windows 10/11 (64-bit) \\
+        \hline
+        Java Version & JDK 8+ (java version ``1.8.0\_xxx'' or higher) \\
+        \hline
+        IDE & VS Code with Java Extension Pack / IntelliJ IDEA \\
+        \hline
+        Database & SQLite 3.x (via sqlite-jdbc.jar) \\
+        \hline
+        Compilation & \texttt{javac -cp ".;lib/*" model\textbackslash*.java service\textbackslash*.java database\textbackslash*.java ui\textbackslash*.java Main.java} \\
+        \hline
+        Execution & \texttt{java -cp ".;lib/*" Main} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{UI and Usability Testing}
+
+The third level of testing focused on the graphical user interface and overall user experience:
+
+\begin{table}[H]
+    \centering
+    \caption{UI and Usability Test Cases}
+    \label{tab:uitests}
+    \begin{tabular}{|c|p{4.5cm}|p{5cm}|c|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{TC\#} & \textbf{Scenario} & \textbf{Expected Behavior} & \textbf{Result} \\
+        \hline
+        UI-01 & Window resize & All panels adjust proportionally, no clipping & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UI-02 & Button hover effects & Buttons lighten on mouse hover & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UI-03 & Input field focus highlight & Blue border appears on focused field & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UI-04 & Empty task title submission & Error dialog prevents creation & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UI-05 & Gradient header rendering & Smooth red-to-purple gradient in sidebar avatar & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UI-06 & Priority dot colors & Green/Yellow/Orange/Red display correctly for each level & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UI-07 & XP progress bar update & Bar fills proportionally after earning XP & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        UI-08 & Motivational quote display & Random quote shown on each login/refresh & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Boundary and Edge Case Testing}
+
+Additional tests were performed to verify correct behavior at boundary conditions:
+
+\begin{table}[H]
+    \centering
+    \caption{Boundary and Edge Case Test Cases}
+    \label{tab:boundarytests}
+    \begin{tabular}{|c|p{4.5cm}|p{5cm}|c|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{TC\#} & \textbf{Scenario} & \textbf{Expected Behavior} & \textbf{Result} \\
+        \hline
+        BT-01 & XP exactly at threshold (50, 120, 200...) & Level transitions correctly at boundary & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        BT-02 & XP exceeds max (XP $>$ 2000) & Level caps at 10, rank stays ``Grandmaster'' & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        BT-03 & Username with exactly 3 characters & Accepted by validation & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        BT-04 & Username with 2 characters & Rejected with error message & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        BT-05 & Empty task/habit list & Dashboard renders correctly with no items & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        BT-06 & Mark Done with nothing selected & Error dialog shown & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        BT-07 & Delete with nothing selected & Error dialog shown & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+        BT-08 & Habit streak at 0 & First completion sets streak and best streak to 1 & \textcolor{accentteal}{\textbf{PASS}} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Test Results Summary}
+
+\begin{successbox}[Overall Test Results]
+A total of \textbf{42 test cases} were executed across four testing categories. All tests passed successfully.
+
+\vspace{0.3cm}
+\centering
+\begin{tabular}{lcc}
+    \textbf{Category} & \textbf{Test Cases} & \textbf{Pass Rate} \\
+    \hline
+    Unit Testing & 16 & 100\% \\
+    Integration Testing & 10 & 100\% \\
+    UI/Usability Testing & 8 & 100\% \\
+    Boundary/Edge Case Testing & 8 & 100\% \\
+    \hline
+    \textbf{Total} & \textbf{42 / 42} & \textbf{100\%} \\
+\end{tabular}
+\end{successbox}
+
+% ═══════════════════════════════════════════════════════════
+%  CHAPTER 8: CONCLUSION AND FUTURE WORK
+% ═══════════════════════════════════════════════════════════
+\chapter{Conclusion and Future Work}
+
+\section{Conclusion}
+
+The \textbf{Smart Habit \& Task Organizer} has been successfully designed, implemented, and tested as a comprehensive desktop productivity application that demonstrates mastery of Object-Oriented Programming principles in Java. The key accomplishments of this project include:
+
+\begin{notebox}[OOP Objectives Achieved]
+\begin{enumerate}[label=\ding{51}]
+    \item \textbf{Abstraction:} Abstract class \texttt{Activity} with abstract methods enforcing child implementation
+    \item \textbf{Inheritance:} \texttt{Task} and \texttt{Habit} extending \texttt{Activity} with \texttt{super()} constructor chaining
+    \item \textbf{Encapsulation:} Private fields with validated setters and computed properties across all model classes
+    \item \textbf{Polymorphism:} Runtime polymorphism via \texttt{markCompleted()} override; compile-time via constructor overloading
+    \item \textbf{Interfaces:} \texttt{Completable} and \texttt{QuoteProvider} defining contracts for decoupled design
+    \item \textbf{Enums:} \texttt{Priority} and \texttt{Category} as rich enum types with fields, constructors, and factory methods
+    \item \textbf{Exception Handling:} Custom \texttt{InvalidInputException}, try-catch-throw-throws, and try-with-resources
+    \item \textbf{Collections:} \texttt{ArrayList}, \texttt{List}, and enhanced for-loops throughout
+\end{enumerate}
+\end{notebox}
+
+\begin{notebox}[Functional Requirements Achieved]
+\begin{enumerate}[label=\ding{51}]
+    \item Complete user authentication with registration and login
+    \item Full CRUD operations for tasks and habits
+    \item Gamification engine with 10-level XP system, 5 rank titles, and 8 achievement badges
+    \item Modern dark-themed GUI with gradient effects, custom-painted components, and smart alerts
+    \item SQLite database with relational schema and parameterized queries
+    \item Progress report export functionality
+    \item 20 rotating motivational quotes
+\end{enumerate}
+\end{notebox}
+
+\section{Project Metrics}
+
+Table~\ref{tab:metrics} provides a quantitative summary of the project scope and complexity.
+
+\begin{table}[H]
+    \centering
+    \caption{Project Metrics and Statistics}
+    \label{tab:metrics}
+    \begin{tabular}{|l|c|}
+        \hline
+        \rowcolor{tableheader!15}
+        \textbf{Metric} & \textbf{Value} \\
+        \hline
+        Total Java source files & 18 \\
+        \hline
+        Packages (excluding root) & 4 \\
+        \hline
+        Total lines of Java code (approx.) & $\sim$1,300 \\
+        \hline
+        Abstract classes & 1 \\
+        \hline
+        Concrete classes & 11 \\
+        \hline
+        Interfaces & 2 \\
+        \hline
+        Enums & 2 \\
+        \hline
+        Custom exceptions & 1 \\
+        \hline
+        Database tables & 3 \\
+        \hline
+        CRUD operations in DatabaseManager & 12 \\
+        \hline
+        Achievement badges & 8 \\
+        \hline
+        Leveling system ranks & 5 (10 levels) \\
+        \hline
+        Motivational quotes & 20 \\
+        \hline
+        Test cases executed & 42 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Limitations}
+
+Despite the successful implementation, the project has the following limitations:
+
+\begin{enumerate}[label=\textbf{L\arabic*.}]
+    \item \textbf{No password hashing:} Passwords are stored in plain text in the SQLite database. A production system would use bcrypt or SHA-256 hashing.
+    \item \textbf{Single-user local storage:} The database is stored locally, limiting the application to one device. Multi-device sync would require a cloud backend.
+    \item \textbf{No task editing:} Tasks cannot be edited after creation --- only deleted and re-created.
+    \item \textbf{Basic date handling:} Deadlines are stored as text strings. A more robust system would use proper date parsing and calendar widgets.
+    \item \textbf{No reminder notifications:} The application does not send system-level notifications for upcoming deadlines.
+    \item \textbf{No data backup/restore:} If the \texttt{organizer.db} file is deleted, all data is lost.
+\end{enumerate}
+
+\section{Future Enhancements}
+
+\begin{enumerate}[label=\textbf{F\arabic*.}]
+    \item \textbf{Password hashing:} Implement SHA-256 or bcrypt for secure credential storage
+    \item \textbf{Task editing:} Allow users to modify task title, deadline, priority, and category after creation
+    \item \textbf{Calendar view:} Add a visual monthly calendar showing tasks and habit completions
+    \item \textbf{Data visualization:} Integrate pie charts and bar graphs for productivity analytics
+    \item \textbf{Cloud sync:} Use Firebase or a REST API backend for multi-device data synchronization
+    \item \textbf{Notification system:} System tray notifications for approaching deadlines
+    \item \textbf{Dark/Light theme toggle:} Allow users to switch between dark and light themes
+    \item \textbf{Export to PDF/CSV:} Richer export formats beyond plain text
+    \item \textbf{More gamification:} Weekly challenges, leaderboards, and social sharing of achievements
+    \item \textbf{Habit streaks reset:} Implement streak-breaking logic if a day is missed (currently streaks only increment)
+\end{enumerate}
+
+
+% ═══════════════════════════════════════════════════════════
+%  REFERENCES
+% ═══════════════════════════════════════════════════════════
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+
+\begin{enumerate}[label={[\arabic*]}]
+    \item Oracle Corporation, ``The Java Tutorials --- Object-Oriented Programming Concepts,'' \url{https://docs.oracle.com/javase/tutorial/java/concepts/}
+    \item Oracle Corporation, ``Trail: Creating a GUI With Swing,'' \url{https://docs.oracle.com/javase/tutorial/uiswing/}
+    \item Oracle Corporation, ``JDBC Database Access,'' \url{https://docs.oracle.com/javase/tutorial/jdbc/}
+    \item SQLite Documentation, ``SQL Syntax,'' \url{https://www.sqlite.org/lang.html}
+    \item Xerial, ``SQLite JDBC Driver,'' \url{https://github.com/xerial/sqlite-jdbc}
+    \item Herbert Schildt, \textit{Java: The Complete Reference}, 12th Edition, McGraw-Hill, 2021.
+    \item Y. Daniel Liang, \textit{Introduction to Java Programming and Data Structures}, Pearson, 2020.
+    \item Stack Overflow Community, various threads on Java Swing custom painting and SQLite JDBC, \url{https://stackoverflow.com}
+    \item Draw.io (diagrams.net), ``Free Online Diagram Software,'' \url{https://app.diagrams.net}
+    \item Baeldung, ``Guide to Java Enums,'' \url{https://www.baeldung.com/a-guide-to-java-enums}
+\end{enumerate}
+
+
+% ═══════════════════════════════════════════════════════════
+%  APPENDICES
+% ═══════════════════════════════════════════════════════════
+\appendix
+
+\chapter{Source Code Listings}
+
+This appendix contains the complete source code of all Java classes in the project, organized by package.
+
+\section{Entry Point --- Main.java}
+\begin{lstlisting}
+import database.DatabaseManager;
+import ui.LoginScreen;
+import javax.swing.*;
+
+public class Main {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            try {
+                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            } catch (Exception e) {
+                System.out.println("[UI] Using default look and feel.");
+            }
+            DatabaseManager db = new DatabaseManager();
+            new LoginScreen(db).show();
+        });
+    }
+}
+\end{lstlisting}
+
+\section{Model Package}
+
+\subsection{Activity.java}
+\begin{lstlisting}
+package model;
+
+import service.Completable;
+import database.DatabaseManager;
+
+public abstract class Activity implements Completable {
+
+    private int id;
+    private int userId;
+    private String title;
+    private Category category;
+    private String createdDate;
+    private boolean completed;
+
+    public Activity(int id, int userId, String title, Category category,
+                    String createdDate, boolean completed) {
+        this.id = id;
+        this.userId = userId;
+        this.title = title;
+        this.category = category;
+        this.createdDate = createdDate;
+        this.completed = completed;
+    }
+
+    @Override
+    public abstract void markCompleted(DatabaseManager db);
+
+    @Override
+    public abstract String getActivityType();
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public int getUserId() { return userId; }
+    public void setUserId(int userId) { this.userId = userId; }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+    public Category getCategory() { return category; }
+    public void setCategory(Category category) { this.category = category; }
+    public String getCreatedDate() { return createdDate; }
+    public boolean isCompleted() { return completed; }
+    public void setCompleted(boolean completed) { this.completed = completed; }
+}
+\end{lstlisting}
+
+\subsection{Task.java}
+\begin{lstlisting}
+package model;
+
+import database.DatabaseManager;
+
+public class Task extends Activity {
+
+    private String deadline;
+    private Priority priority;
+
+    public Task(int id, int userId, String title, String deadline,
+                Priority priority, Category category,
+                String createdDate, boolean isCompleted) {
+        super(id, userId, title, category, createdDate, isCompleted);
+        this.deadline = deadline;
+        this.priority = priority;
+    }
+
+    public Task(int id, int userId, String title, String deadline,
+                Priority priority, Category category) {
+        super(id, userId, title, category,
+              java.time.LocalDate.now().toString(), false);
+        this.deadline = deadline;
+        this.priority = priority;
+    }
+
+    public String getDeadline() { return deadline; }
+    public void setDeadline(String deadline) { this.deadline = deadline; }
+    public Priority getPriority() { return priority; }
+    public void setPriority(Priority priority) { this.priority = priority; }
+
+    @Override
+    public void markCompleted(DatabaseManager db) {
+        if (!isCompleted()) {
+            setCompleted(true);
+            db.updateTaskStatus(getId(), 1);
+            db.increaseUserXp(getUserId(), 10);
+        }
+    }
+
+    @Override
+    public String getActivityType() { return "Task"; }
+
+    @Override
+    public String toString() {
+        return "[" + priority.getLabel() + "] " + getTitle()
+             + " (Due: " + deadline + ")";
+    }
+}
+\end{lstlisting}
+
+\subsection{Habit.java}
+\begin{lstlisting}
+package model;
+
+import database.DatabaseManager;
+
+public class Habit extends Activity {
+
+    private int streak;
+    private int bestStreak;
+    private String lastCompletedDate;
+
+    public Habit(int id, int userId, String title, Category category,
+                 int streak, int bestStreak, String lastCompletedDate,
+                 String createdDate) {
+        super(id, userId, title, category, createdDate, false);
+        this.streak = streak;
+        this.bestStreak = bestStreak;
+        this.lastCompletedDate = (lastCompletedDate == null) ? "" : lastCompletedDate;
+    }
+
+    public Habit(int id, int userId, String title, Category category) {
+        super(id, userId, title, category,
+              java.time.LocalDate.now().toString(), false);
+        this.streak = 0;
+        this.bestStreak = 0;
+        this.lastCompletedDate = "";
+    }
+
+    public int getStreak() { return streak; }
+    public void setStreak(int streak) { this.streak = streak; }
+    public int getBestStreak() { return bestStreak; }
+    public void setBestStreak(int bestStreak) { this.bestStreak = bestStreak; }
+    public String getLastCompletedDate() { return lastCompletedDate; }
+    public void setLastCompletedDate(String date) { this.lastCompletedDate = date; }
+
+    @Override
+    public void markCompleted(DatabaseManager db) {
+        String today = java.time.LocalDate.now().toString();
+        if (!today.equals(lastCompletedDate)) {
+            this.streak++;
+            this.lastCompletedDate = today;
+            if (this.streak > this.bestStreak) {
+                this.bestStreak = this.streak;
+            }
+            db.updateHabitStreak(getId(), this.streak, this.bestStreak, today);
+            db.increaseUserXp(getUserId(), 5);
+        }
+    }
+
+    public boolean isDoneToday() {
+        String today = java.time.LocalDate.now().toString();
+        return today.equals(lastCompletedDate);
+    }
+
+    @Override
+    public String getActivityType() { return "Habit"; }
+
+    @Override
+    public String toString() {
+        return getTitle() + " (Streak: " + streak + " days)";
+    }
+}
+\end{lstlisting}
+
+\subsection{User.java}
+\begin{lstlisting}
+package model;
+
+public class User {
+
+    private int id;
+    private String username;
+    private String password;
+    private int xp;
+
+    public User(int id, String username, String password, int xp) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.xp = xp;
+    }
+
+    public int getId() { return id; }
+    public String getUsername() { return username; }
+    public String getPassword() { return password; }
+    public int getXp() { return xp; }
+
+    public void setXp(int xp) {
+        if (xp >= 0) { this.xp = xp; }
+    }
+
+    public int getLevel() {
+        int[] thresholds = {0, 50, 120, 200, 350, 500, 750, 1000, 1500, 2000};
+        int level = 1;
+        for (int i = 0; i < thresholds.length; i++) {
+            if (xp >= thresholds[i]) { level = i + 1; }
+        }
+        return Math.min(level, 10);
+    }
+
+    public String getRankTitle() {
+        int level = getLevel();
+        if (level <= 2) return "Beginner";
+        if (level <= 4) return "Apprentice";
+        if (level <= 6) return "Achiever";
+        if (level <= 8) return "Master";
+        return "Grandmaster";
+    }
+
+    public int getXpForCurrentLevel() {
+        int[] thresholds = {0, 50, 120, 200, 350, 500, 750, 1000, 1500, 2000};
+        int level = getLevel();
+        if (level >= 10) return thresholds[9];
+        return thresholds[level - 1];
+    }
+
+    public int getXpForNextLevel() {
+        int[] thresholds = {0, 50, 120, 200, 350, 500, 750, 1000, 1500, 2000};
+        int level = getLevel();
+        if (level >= 10) return thresholds[9];
+        return thresholds[level];
+    }
+
+    @Override
+    public String toString() {
+        return username + " [Level " + getLevel() + " - "
+             + getRankTitle() + "] XP: " + xp;
+    }
+}
+\end{lstlisting}
+
+\subsection{Achievement.java}
+\begin{lstlisting}
+package model;
+
+public class Achievement {
+
+    private final String name;
+    private final String description;
+    private final String icon;
+    private boolean unlocked;
+
+    public Achievement(String name, String description, String icon) {
+        this.name = name;
+        this.description = description;
+        this.icon = icon;
+        this.unlocked = false;
+    }
+
+    public String getName() { return name; }
+    public String getDescription() { return description; }
+    public String getIcon() { return icon; }
+    public boolean isUnlocked() { return unlocked; }
+
+    public void unlock() { this.unlocked = true; }
+
+    @Override
+    public String toString() {
+        String status = unlocked ? "UNLOCKED" : "LOCKED";
+        return icon + " " + name + " [" + status + "] - " + description;
+    }
+}
+\end{lstlisting}
+
+\subsection{Priority.java}
+\begin{lstlisting}
+package model;
+
+import java.awt.Color;
+
+public enum Priority {
+    LOW("Low", new Color(0, 184, 148)),
+    MEDIUM("Medium", new Color(253, 203, 110)),
+    HIGH("High", new Color(255, 118, 67)),
+    URGENT("Urgent", new Color(233, 69, 96));
+
+    private final String label;
+    private final Color color;
+
+    Priority(String label, Color color) {
+        this.label = label;
+        this.color = color;
+    }
+
+    public String getLabel() { return label; }
+    public Color getColor() { return color; }
+
+    public static Priority fromString(String text) {
+        if (text == null) return MEDIUM;
+        for (Priority p : Priority.values()) {
+            if (p.name().equalsIgnoreCase(text)) return p;
+        }
+        return MEDIUM;
+    }
+}
+\end{lstlisting}
+
+\subsection{Category.java}
+\begin{lstlisting}
+package model;
+
+import java.awt.Color;
+
+public enum Category {
+    WORK("Work", "[W]", new Color(116, 185, 255)),
+    STUDY("Study", "[S]", new Color(162, 155, 254)),
+    HEALTH("Health", "[H]", new Color(85, 239, 196)),
+    PERSONAL("Personal", "[P]", new Color(253, 203, 110)),
+    OTHER("Other", "[O]", new Color(178, 190, 195));
+
+    private final String label;
+    private final String icon;
+    private final Color color;
+
+    Category(String label, String icon, Color color) {
+        this.label = label;
+        this.icon = icon;
+        this.color = color;
+    }
+
+    public String getLabel() { return label; }
+    public String getIcon() { return icon; }
+    public Color getColor() { return color; }
+
+    public static Category fromString(String text) {
+        if (text == null) return OTHER;
+        for (Category c : Category.values()) {
+            if (c.name().equalsIgnoreCase(text)) return c;
+        }
+        return OTHER;
+    }
+}
+\end{lstlisting}
+
+\section{Service Package}
+
+\subsection{Completable.java}
+\begin{lstlisting}
+package service;
+
+import database.DatabaseManager;
+
+public interface Completable {
+    void markCompleted(DatabaseManager db);
+    String getActivityType();
+}
+\end{lstlisting}
+
+\subsection{QuoteProvider.java}
+\begin{lstlisting}
+package service;
+
+public interface QuoteProvider {
+    String getRandomQuote();
+}
+\end{lstlisting}
+
+\subsection{InvalidInputException.java}
+\begin{lstlisting}
+package service;
+
+public class InvalidInputException extends Exception {
+    public InvalidInputException(String message) {
+        super(message);
+    }
+}
+\end{lstlisting}
+
+\subsection{MotivationalQuotes.java}
+\begin{lstlisting}
+package service;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+public class MotivationalQuotes implements QuoteProvider {
+
+    private final List<String> quotes;
+    private final Random random;
+
+    public MotivationalQuotes() {
+        this.random = new Random();
+        this.quotes = new ArrayList<>();
+        quotes.add("The secret of getting ahead is getting started. - Mark Twain");
+        quotes.add("Small daily improvements lead to stunning results.");
+        quotes.add("Don't watch the clock; do what it does. Keep going. - Sam Levenson");
+        quotes.add("Success is the sum of small efforts repeated day in and day out.");
+        quotes.add("The only way to do great work is to love what you do. - Steve Jobs");
+        quotes.add("Believe you can and you're halfway there. - Theodore Roosevelt");
+        quotes.add("Your limitation---it's only your imagination.");
+        quotes.add("Push yourself, because no one else is going to do it for you.");
+        quotes.add("Great things never come from comfort zones.");
+        quotes.add("Dream it. Wish it. Do it.");
+        quotes.add("Stay focused and never give up on your dreams.");
+        quotes.add("Hard work beats talent when talent doesn't work hard.");
+        quotes.add("The future depends on what you do today. - Mahatma Gandhi");
+        quotes.add("It always seems impossible until it's done. - Nelson Mandela");
+        quotes.add("Act as if what you do makes a difference. It does. - William James");
+        quotes.add("Discipline is the bridge between goals and accomplishment.");
+        quotes.add("One habit at a time. One day at a time. You've got this!");
+        quotes.add("Progress, not perfection, is what matters.");
+        quotes.add("Consistency is what transforms average into excellence.");
+        quotes.add("Every expert was once a beginner. Keep going!");
+    }
+
+    @Override
+    public String getRandomQuote() {
+        int index = random.nextInt(quotes.size());
+        return quotes.get(index);
+    }
+}
+\end{lstlisting}
+
+\subsection{GamificationEngine.java}
+\begin{lstlisting}
+package service;
+
+import model.Achievement;
+import model.Task;
+import model.Habit;
+import model.User;
+import java.util.ArrayList;
+import java.util.List;
+
+public class GamificationEngine {
+
+    public static List<Achievement> evaluateAchievements(
+            User user, List<Task> tasks, List<Habit> habits) {
+
+        List<Achievement> achievements = new ArrayList<>();
+
+        int completedTasks = 0;
+        for (Task t : tasks) { if (t.isCompleted()) completedTasks++; }
+
+        int bestStreak = 0;
+        for (Habit h : habits) {
+            if (h.getBestStreak() > bestStreak) bestStreak = h.getBestStreak();
+        }
+
+        Achievement firstStep = new Achievement("First Step", "Complete your first task", "*");
+        if (completedTasks >= 1) firstStep.unlock();
+        achievements.add(firstStep);
+
+        Achievement taskMaster = new Achievement("Task Master", "Complete 10 tasks", "#");
+        if (completedTasks >= 10) taskMaster.unlock();
+        achievements.add(taskMaster);
+
+        Achievement streakStarter = new Achievement("Streak Starter", "Reach a 3-day streak", "~");
+        if (bestStreak >= 3) streakStarter.unlock();
+        achievements.add(streakStarter);
+
+        Achievement weekWarrior = new Achievement("Week Warrior", "Reach a 7-day streak", "!");
+        if (bestStreak >= 7) weekWarrior.unlock();
+        achievements.add(weekWarrior);
+
+        Achievement dedicated = new Achievement("Dedicated", "Reach a 30-day streak", "@");
+        if (bestStreak >= 30) dedicated.unlock();
+        achievements.add(dedicated);
+
+        Achievement centurion = new Achievement("Centurion", "Earn 100 XP", "+");
+        if (user.getXp() >= 100) centurion.unlock();
+        achievements.add(centurion);
+
+        Achievement legend = new Achievement("Legend", "Reach Level 5", "$");
+        if (user.getLevel() >= 5) legend.unlock();
+        achievements.add(legend);
+
+        Achievement grandmaster = new Achievement("Grandmaster", "Reach Level 10", "&");
+        if (user.getLevel() >= 10) grandmaster.unlock();
+        achievements.add(grandmaster);
+
+        return achievements;
+    }
+
+    public static String getProgressSummary(User user, List<Task> tasks, List<Habit> habits) {
+        int completedTasks = 0;
+        for (Task t : tasks) { if (t.isCompleted()) completedTasks++; }
+
+        int bestStreak = 0;
+        for (Habit h : habits) {
+            if (h.getBestStreak() > bestStreak) bestStreak = h.getBestStreak();
+        }
+
+        List<Achievement> achievements = evaluateAchievements(user, tasks, habits);
+        int unlockedCount = 0;
+        for (Achievement a : achievements) { if (a.isUnlocked()) unlockedCount++; }
+
+        return String.format("Tasks: %d/%d done | Best Streak: %d days | Badges: %d/%d",
+            completedTasks, tasks.size(), bestStreak, unlockedCount, achievements.size());
+    }
+}
+\end{lstlisting}
+
+\section{Database Package}
+
+\subsection{DatabaseManager.java}
+\begin{lstlisting}
+package database;
+
+import model.*;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DatabaseManager {
+
+    private static final String DB_URL = "jdbc:sqlite:organizer.db";
+    private Connection conn;
+
+    public DatabaseManager() {
+        connect();
+        initializeDatabase();
+    }
+
+    private void connect() {
+        try {
+            conn = DriverManager.getConnection(DB_URL);
+            System.out.println("[DB] Connected to database successfully.");
+        } catch (SQLException e) {
+            System.out.println("[DB ERROR] Connection failed: " + e.getMessage());
+        }
+    }
+
+    private void initializeDatabase() {
+        String createUsers = "CREATE TABLE IF NOT EXISTS users ("
+            + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+            + "username TEXT UNIQUE NOT NULL, "
+            + "password TEXT NOT NULL, "
+            + "xp INTEGER DEFAULT 0, "
+            + "created_date TEXT DEFAULT (date('now')))";
+
+        String createTasks = "CREATE TABLE IF NOT EXISTS tasks ("
+            + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+            + "user_id INTEGER NOT NULL, "
+            + "title TEXT NOT NULL, "
+            + "deadline TEXT NOT NULL, "
+            + "priority TEXT DEFAULT 'MEDIUM', "
+            + "category TEXT DEFAULT 'OTHER', "
+            + "is_completed INTEGER DEFAULT 0, "
+            + "created_date TEXT DEFAULT (date('now')), "
+            + "FOREIGN KEY(user_id) REFERENCES users(id))";
+
+        String createHabits = "CREATE TABLE IF NOT EXISTS habits ("
+            + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+            + "user_id INTEGER NOT NULL, "
+            + "title TEXT NOT NULL, "
+            + "category TEXT DEFAULT 'OTHER', "
+            + "streak INTEGER DEFAULT 0, "
+            + "best_streak INTEGER DEFAULT 0, "
+            + "last_completed_date TEXT DEFAULT '', "
+            + "created_date TEXT DEFAULT (date('now')), "
+            + "FOREIGN KEY(user_id) REFERENCES users(id))";
+
+        try (Statement stmt = conn.createStatement()) {
+            stmt.execute(createUsers);
+            stmt.execute(createTasks);
+            stmt.execute(createHabits);
+        } catch (SQLException e) {
+            System.out.println("[DB ERROR] Could not create tables: " + e.getMessage());
+        }
+    }
+
+    public User registerUser(String username, String password) {
+        String sql = "INSERT INTO users(username, password) VALUES(?, ?)";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            pstmt.setString(2, password);
+            pstmt.executeUpdate();
+            return loginUser(username, password);
+        } catch (SQLException e) { return null; }
+    }
+
+    public User loginUser(String username, String password) {
+        String sql = "SELECT * FROM users WHERE username = ? AND password = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            pstmt.setString(2, password);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return new User(rs.getInt("id"), rs.getString("username"),
+                    rs.getString("password"), rs.getInt("xp"));
+            }
+        } catch (SQLException e) {
+            System.out.println("[DB ERROR] Login failed: " + e.getMessage());
+        }
+        return null;
+    }
+
+    public User refreshUser(User user) {
+        return loginUser(user.getUsername(), user.getPassword());
+    }
+
+    public void addTask(int userId, String title, String deadline,
+                        String priority, String category) {
+        String sql = "INSERT INTO tasks(user_id, title, deadline, priority, category) "
+                   + "VALUES(?, ?, ?, ?, ?)";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, userId);
+            pstmt.setString(2, title);
+            pstmt.setString(3, deadline);
+            pstmt.setString(4, priority);
+            pstmt.setString(5, category);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("[DB ERROR] Could not add task: " + e.getMessage());
+        }
+    }
+
+    public List<Task> getUserTasks(int userId) {
+        List<Task> tasks = new ArrayList<>();
+        String sql = "SELECT * FROM tasks WHERE user_id = ? ORDER BY is_completed ASC, deadline ASC";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, userId);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                tasks.add(new Task(
+                    rs.getInt("id"), rs.getInt("user_id"),
+                    rs.getString("title"), rs.getString("deadline"),
+                    Priority.fromString(rs.getString("priority")),
+                    Category.fromString(rs.getString("category")),
+                    rs.getString("created_date"),
+                    rs.getInt("is_completed") == 1
+                ));
+            }
+        } catch (SQLException e) {
+            System.out.println("[DB ERROR] Could not load tasks: " + e.getMessage());
+        }
+        return tasks;
+    }
+
+    public void updateTaskStatus(int taskId, int isCompleted) {
+        String sql = "UPDATE tasks SET is_completed = ? WHERE id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, isCompleted);
+            pstmt.setInt(2, taskId);
+            pstmt.executeUpdate();
+        } catch (SQLException e) { System.out.println("[DB ERROR] " + e.getMessage()); }
+    }
+
+    public void deleteTask(int taskId) {
+        String sql = "DELETE FROM tasks WHERE id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, taskId);
+            pstmt.executeUpdate();
+        } catch (SQLException e) { System.out.println("[DB ERROR] " + e.getMessage()); }
+    }
+
+    public void addHabit(int userId, String title, String category) {
+        String sql = "INSERT INTO habits(user_id, title, category) VALUES(?, ?, ?)";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, userId);
+            pstmt.setString(2, title);
+            pstmt.setString(3, category);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("[DB ERROR] Could not add habit: " + e.getMessage());
+        }
+    }
+
+    public List<Habit> getUserHabits(int userId) {
+        List<Habit> habits = new ArrayList<>();
+        String sql = "SELECT * FROM habits WHERE user_id = ? ORDER BY streak DESC";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, userId);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                habits.add(new Habit(
+                    rs.getInt("id"), rs.getInt("user_id"),
+                    rs.getString("title"),
+                    Category.fromString(rs.getString("category")),
+                    rs.getInt("streak"), rs.getInt("best_streak"),
+                    rs.getString("last_completed_date"),
+                    rs.getString("created_date")
+                ));
+            }
+        } catch (SQLException e) {
+            System.out.println("[DB ERROR] Could not load habits: " + e.getMessage());
+        }
+        return habits;
+    }
+
+    public void updateHabitStreak(int habitId, int streak, int bestStreak,
+                                  String lastCompletedDate) {
+        String sql = "UPDATE habits SET streak = ?, best_streak = ?, "
+                   + "last_completed_date = ? WHERE id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, streak);
+            pstmt.setInt(2, bestStreak);
+            pstmt.setString(3, lastCompletedDate);
+            pstmt.setInt(4, habitId);
+            pstmt.executeUpdate();
+        } catch (SQLException e) { System.out.println("[DB ERROR] " + e.getMessage()); }
+    }
+
+    public void deleteHabit(int habitId) {
+        String sql = "DELETE FROM habits WHERE id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, habitId);
+            pstmt.executeUpdate();
+        } catch (SQLException e) { System.out.println("[DB ERROR] " + e.getMessage()); }
+    }
+
+    public void increaseUserXp(int userId, int points) {
+        String sql = "UPDATE users SET xp = xp + ? WHERE id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, points);
+            pstmt.setInt(2, userId);
+            pstmt.executeUpdate();
+        } catch (SQLException e) { System.out.println("[DB ERROR] " + e.getMessage()); }
+    }
+}
+\end{lstlisting}
+
+\section{UI Package}
+
+\subsection{RoundedPanel.java}
+\begin{lstlisting}
+package ui;
+
+import java.awt.*;
+import javax.swing.*;
+
+public class RoundedPanel extends JPanel {
+
+    private int cornerRadius;
+    private Color gradientStart;
+    private Color gradientEnd;
+    private boolean drawBorder;
+    private Color borderColor;
+
+    // Constructor 1: Solid color panels (2 params)
+    public RoundedPanel(int radius, Color backgroundColor) {
+        super();
+        this.cornerRadius = radius;
+        this.gradientStart = backgroundColor;
+        this.gradientEnd = null;
+        this.drawBorder = false;
+        setOpaque(false);
+    }
+
+    // Constructor 2: Gradient panels (3 params) --- constructor overloading
+    public RoundedPanel(int radius, Color gradientStart, Color gradientEnd) {
+        super();
+        this.cornerRadius = radius;
+        this.gradientStart = gradientStart;
+        this.gradientEnd = gradientEnd;
+        this.drawBorder = false;
+        setOpaque(false);
+    }
+
+    public void setBorderColor(Color color) {
+        this.drawBorder = true;
+        this.borderColor = color;
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        Graphics2D g2 = (Graphics2D) g.create();
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                            RenderingHints.VALUE_ANTIALIAS_ON);
+
+        if (gradientEnd != null) {
+            GradientPaint gp = new GradientPaint(
+                0, 0, gradientStart,
+                getWidth(), 0, gradientEnd
+            );
+            g2.setPaint(gp);
+        } else {
+            g2.setColor(gradientStart);
+        }
+
+        g2.fillRoundRect(0, 0, getWidth(), getHeight(),
+                         cornerRadius, cornerRadius);
+
+        if (drawBorder && borderColor != null) {
+            g2.setColor(borderColor);
+            g2.setStroke(new BasicStroke(1));
+            g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1,
+                             cornerRadius, cornerRadius);
+        }
+
+        g2.dispose();
+    }
+}
+\end{lstlisting}
+
+\subsection{AppTheme.java, LoginScreen.java, and DashboardScreen.java}
+
+\textit{Due to their length (AppTheme.java: 249 lines, LoginScreen.java: 208 lines, DashboardScreen.java: 544 lines), these three UI files are not included in full in this appendix. The key code snippets demonstrating OOP principles from these files are presented in Chapter~4 (Implementation) and Chapter~6 (GUI Design). The complete source code can be reviewed in the project repository.}
+
+\begin{notebox}[Key OOP Contributions from UI Package]
+\begin{itemize}
+    \item \textbf{AppTheme.java} --- Centralized design system with \texttt{static final} constants and factory methods (\texttt{createButton()}, \texttt{createTextField()}, etc.)
+    \item \textbf{LoginScreen.java} --- Demonstrates custom exception handling (\texttt{InvalidInputException}), \texttt{paintComponent()} override for gradient background, and event-driven programming
+    \item \textbf{DashboardScreen.java} --- Showcases runtime polymorphism via \texttt{Activity.markCompleted()}, inner classes (\texttt{TaskRenderer}, \texttt{HabitRenderer}), interface usage (\texttt{QuoteProvider}), and the Java Collections Framework
+\end{itemize}
+\end{notebox}
+
+
+\chapter{GUI Execution Screenshots}
+
+This appendix documents the step-by-step GUI execution flow of the application with actual screenshots captured from a live test run.
+
+\section*{Step 1: Login Screen}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{screenshots/01_login_screen.png}
+    \caption{Login Screen --- Dark-themed interface with gradient glow, styled text fields, and accent-colored buttons}
+    \label{fig:ss_login}
+\end{figure}
+
+\section*{Step 2: Registration Success}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{screenshots/02_registration_success.png}
+    \caption{Registration Success --- Green confirmation message after creating a new account}
+    \label{fig:ss_reg}
+\end{figure}
+
+\section*{Step 3: Main Dashboard}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{screenshots/03_dashboard.png}
+    \caption{Main Dashboard --- Sidebar with user avatar, XP bar, level display; Task panel with color-coded priorities and smart alerts; Habit panel with streak tracking; 7-button action bar}
+    \label{fig:ss_dash}
+\end{figure}
+
+\section*{Step 4: Add Task Dialog}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{screenshots/04_add_task_dialog.png}
+    \caption{Add Task Dialog --- Four input fields: Title, Deadline, Priority dropdown, Category dropdown}
+    \label{fig:ss_addtask}
+\end{figure}
+
+\section*{Step 5: Add Habit Dialog}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{screenshots/05_add_habit_dialog.png}
+    \caption{Add Habit Dialog --- Two input fields: Habit Name, Category dropdown}
+    \label{fig:ss_addhabit}
+\end{figure}
+
+\section*{Step 6: Achievement Badges}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{screenshots/06_badges_dialog.png}
+    \caption{Badges Dialog --- Shows all 8 achievement badges with [\,*\,] for unlocked and [\;\;] for locked status}
+    \label{fig:ss_badges}
+\end{figure}
+
+
+\chapter{Project Files and Build Instructions}
+
+\section{Project Directory Structure}
+\begin{lstlisting}[language={}, basicstyle=\ttfamily\small\color{vscfg}, backgroundcolor=\color{vscbg}]
+Smart Habit & Task Organizer/
+|
++-- Main.java                          # Entry point
++-- compile.bat                        # Compile script
++-- run.bat                            # Run script
++-- setup.sql                          # Database schema reference
++-- organizer.db                       # SQLite database (auto-created)
+|
++-- model/                             # Data Layer (7 files)
+|   +-- Activity.java                  # Abstract base class
+|   +-- Task.java                      # Extends Activity
+|   +-- Habit.java                     # Extends Activity
+|   +-- User.java                      # User with XP/Level system
+|   +-- Achievement.java               # Badge data class
+|   +-- Priority.java                  # Enum (LOW -> URGENT)
+|   +-- Category.java                  # Enum (WORK -> OTHER)
+|
++-- service/                           # Business Logic Layer (5 files)
+|   +-- Completable.java               # Interface
+|   +-- QuoteProvider.java             # Interface
+|   +-- MotivationalQuotes.java        # Implements QuoteProvider
+|   +-- GamificationEngine.java        # XP/Level/Achievement logic
+|   +-- InvalidInputException.java     # Custom exception
+|
++-- database/                          # Persistence Layer (1 file)
+|   +-- DatabaseManager.java           # SQLite CRUD operations
+|
++-- ui/                                # Presentation Layer (4 files)
+|   +-- AppTheme.java                  # Colors, fonts, UI helpers
+|   +-- RoundedPanel.java              # Custom painted panel
+|   +-- LoginScreen.java               # Login/Register screen
+|   +-- DashboardScreen.java           # Main dashboard
+|
++-- lib/
+    +-- sqlite-jdbc.jar                # SQLite JDBC driver
+\end{lstlisting}
+
+\section{How to Compile and Run}
+
+\textbf{Prerequisites:} Java JDK 8+ installed with \texttt{javac} and \texttt{java} available in PATH.
+
+\subsection{Using Batch Scripts}
+\begin{lstlisting}[language={}, basicstyle=\ttfamily\small\color{vscfg}, backgroundcolor=\color{vscbg}]
+# Step 1: Compile
+compile.bat
+
+# Step 2: Run
+run.bat
+\end{lstlisting}
+
+\subsection{Manual Compilation}
+\begin{lstlisting}[language={}, basicstyle=\ttfamily\small\color{vscfg}, backgroundcolor=\color{vscbg}]
+# Compile all Java files with the SQLite JDBC driver on classpath
+javac -cp ".;lib/*" model\*.java service\*.java database\*.java ui\*.java Main.java
+
+# Run the application
+java -cp ".;lib/*" Main
+\end{lstlisting}
+
+
+\end{document}
